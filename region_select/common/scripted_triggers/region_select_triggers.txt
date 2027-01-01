@@ -242,6 +242,20 @@ rs_char_kept = {
 		any_close_family_member = { is_ai = no }
 		any_spouse = { is_ai = no }
 		liege_or_court_owner ?= { is_ai = no }
+		# 保留区世家（家主持有世家头衔且本人在保留区）的家族成员一并保留，
+		# 避免在区外求学/为质的旁支被杀导致 c_nf_* 世家断嗣（O(1) 家主直达，不遍历全家族）
+		AND = {
+			house ?= {
+				house_head ?= {
+					any_held_title = { is_noble_family_title = yes }
+					trigger_if = {
+						limit = { exists = location }
+						location = { rs_province_kept = yes }
+					}
+					trigger_else = { always = no }
+				}
+			}
+		}
 	}
 }
 

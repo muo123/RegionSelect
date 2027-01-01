@@ -290,22 +290,36 @@ rs_province_kept = {
 
 # 角色作用域：玩家本人、握有保留区郡者、位于保留区者、玩家近亲/配偶/廷臣均保留
 rs_char_kept = {
-\tOR = {
-\t\tis_ai = no
-\t\tany_held_title = {
-\t\t\ttier = tier_county
-\t\t\tNOT = { is_landless_type_title = yes }
-\t\t\trs_county_kept = yes
-\t\t}
-\t\ttrigger_if = {
-\t\t\tlimit = { exists = location }
-\t\t\tlocation = { rs_province_kept = yes }
-\t\t}
-\t\ttrigger_else = { always = no }
-\t\tany_close_family_member = { is_ai = no }
-\t\tany_spouse = { is_ai = no }
-\t\tliege_or_court_owner ?= { is_ai = no }
-\t}
+	OR = {
+		is_ai = no
+		any_held_title = {
+			tier = tier_county
+			NOT = { is_landless_type_title = yes }
+			rs_county_kept = yes
+		}
+		trigger_if = {
+			limit = { exists = location }
+			location = { rs_province_kept = yes }
+		}
+		trigger_else = { always = no }
+		any_close_family_member = { is_ai = no }
+		any_spouse = { is_ai = no }
+		liege_or_court_owner ?= { is_ai = no }
+		# 保留区世家（家主持有世家头衔且本人在保留区）的家族成员一并保留，
+		# 避免在区外求学/为质的旁支被杀导致 c_nf_* 世家断嗣（O(1) 家主直达，不遍历全家族）
+		AND = {
+			house ?= {
+				house_head ?= {
+					any_held_title = { is_noble_family_title = yes }
+					trigger_if = {
+						limit = { exists = location }
+						location = { rs_province_kept = yes }
+					}
+					trigger_else = { always = no }
+				}
+			}
+		}
+	}
 }
 
 # 覆盖原版一行式触发器（原块仅 number_of_characters_in_pool >= full_pool_size）：

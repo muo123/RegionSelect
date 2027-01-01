@@ -83,6 +83,8 @@ check(joined.count("change_title_holder") == 3 * len(SLUGS),
 check("slim_give_to_right_herder" not in joined, "仍在调用旧的逐郡分配函数")
 check("rs_cull_pool_last" not in joined, "不应再保留会报错且有风险的池子角色批量 death 清理")
 check("rs_check_holders_ready" in joined and "rs_holders_ok" in joined, "缺少领主创建成功后才执行清理的安全闸")
+tr_t = read(os.path.join(ROOT, "common", "scripted_triggers", "region_select_triggers.txt"))
+check("house_head" in tr_t and "is_noble_family_title = yes" in tr_t, "rs_char_kept 缺少保留区世家旁支保护")
 laws_t = read(os.path.join(ROOT, "common", "laws", "region_select_succession_laws.txt"))
 setup_t = read(os.path.join(ROOT, "common", "scripted_effects", "region_select_setup.txt"))
 check("index = 100" in laws_t, "自定义继承法 index 应为不与原版冲突的 100")
