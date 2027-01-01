@@ -1,0 +1,91 @@
+﻿# 区域自选 1.7.0：只挂 3 个 on_actions 列表（跨文件安全合并，不覆盖原版 effect）
+on_game_start_after_lobby = {
+	on_actions = {
+		rs_game_start
+	}
+}
+
+on_title_gain_inheritance = {
+	on_actions = {
+		rs_inheritance_guard
+	}
+}
+
+yearly_global_pulse = {
+	on_actions = {
+		rs_yearly_upkeep
+	}
+}
+
+rs_game_start = {
+	trigger = {
+		NOT = { has_global_variable = rs_done }
+		OR = {
+			has_game_rule = rs_keep_west_europe_on
+			has_game_rule = rs_keep_north_europe_on
+			has_game_rule = rs_keep_east_europe_on
+			has_game_rule = rs_keep_south_europe_on
+			has_game_rule = rs_keep_west_africa_on
+			has_game_rule = rs_keep_north_africa_on
+			has_game_rule = rs_keep_east_africa_on
+			has_game_rule = rs_keep_central_asia_on
+			has_game_rule = rs_keep_west_asia_on
+			has_game_rule = rs_keep_north_asia_on
+			has_game_rule = rs_keep_south_asia_on
+			has_game_rule = rs_keep_northeast_asia_on
+			has_game_rule = rs_keep_tianchao_on
+			has_game_rule = rs_keep_e_hf_xiyu_on
+			has_game_rule = rs_keep_tibet_on
+			has_game_rule = rs_keep_japan_on
+			has_game_rule = rs_keep_indochina_on
+			has_game_rule = rs_keep_malay_archipelago_on
+		}
+	}
+	effect = {
+		set_global_variable = { name = rs_active value = yes }
+		set_global_variable = { name = rs_initializing value = yes }
+
+		rs_create_bucket_holders = yes
+		rs_convert_nonkept_holdings = yes
+		rs_assign_counties_to_buckets = yes
+		rs_destroy_nonkept_shell_titles = yes
+		rs_cull_outside_characters = yes
+		# 池子清理最后跑；即使引擎对个别未落位池子角色提示日志也不影响前面结果
+		rs_cull_pool_last = yes
+		rs_herder_housekeeping_effect = yes
+
+		remove_global_variable = rs_initializing
+		set_global_variable = { name = rs_done value = yes }
+	}
+}
+
+# 只在“原持有人是大区领主”的继承瞬间触发（O(1) 判标记），正常保留区继承第一行即跳过
+rs_inheritance_guard = {
+	trigger = {
+		has_global_variable = rs_active
+		NOT = { has_global_variable = rs_initializing }
+		scope:title.tier >= tier_barony
+		scope:title.previous_holder ?= { has_character_flag = rs_herder }
+		NOT = { has_character_flag = rs_herder }
+	}
+	effect = {
+		add_character_flag = rs_herder
+		add_character_flag = joining_faction_block
+		if = { limit = { NOT = { has_trait = immortal } } add_trait = immortal }
+		if = {
+			limit = { is_landed = yes }
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
+}
+
+rs_yearly_upkeep = {
+	trigger = {
+		has_global_variable = rs_active
+		NOT = { has_global_variable = rs_initializing }
+	}
+	effect = {
+		rs_herder_housekeeping_effect = yes
+	}
+}

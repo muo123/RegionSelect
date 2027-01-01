@@ -1,0 +1,253 @@
+﻿# 区域自选 1.7.0：18 条大区规则（rs_keep_* id）
+
+rs_keep_west_europe = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_west_europe_off
+
+	rs_keep_west_europe_off = {
+	}
+
+	rs_keep_west_europe_on = {
+	}
+}
+
+rs_keep_north_europe = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_north_europe_off
+
+	rs_keep_north_europe_off = {
+	}
+
+	rs_keep_north_europe_on = {
+	}
+}
+
+rs_keep_east_europe = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_east_europe_off
+
+	rs_keep_east_europe_off = {
+	}
+
+	rs_keep_east_europe_on = {
+	}
+}
+
+rs_keep_south_europe = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_south_europe_off
+
+	rs_keep_south_europe_off = {
+	}
+
+	rs_keep_south_europe_on = {
+	}
+}
+
+rs_keep_west_africa = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_west_africa_off
+
+	rs_keep_west_africa_off = {
+	}
+
+	rs_keep_west_africa_on = {
+	}
+}
+
+rs_keep_north_africa = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_north_africa_off
+
+	rs_keep_north_africa_off = {
+	}
+
+	rs_keep_north_africa_on = {
+	}
+}
+
+rs_keep_east_africa = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_east_africa_off
+
+	rs_keep_east_africa_off = {
+	}
+
+	rs_keep_east_africa_on = {
+	}
+}
+
+rs_keep_central_asia = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_central_asia_off
+
+	rs_keep_central_asia_off = {
+	}
+
+	rs_keep_central_asia_on = {
+	}
+}
+
+rs_keep_west_asia = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_west_asia_off
+
+	rs_keep_west_asia_off = {
+	}
+
+	rs_keep_west_asia_on = {
+	}
+}
+
+rs_keep_north_asia = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_north_asia_off
+
+	rs_keep_north_asia_off = {
+	}
+
+	rs_keep_north_asia_on = {
+	}
+}
+
+rs_keep_south_asia = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_south_asia_off
+
+	rs_keep_south_asia_off = {
+	}
+
+	rs_keep_south_asia_on = {
+	}
+}
+
+rs_keep_northeast_asia = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_northeast_asia_off
+
+	rs_keep_northeast_asia_off = {
+	}
+
+	rs_keep_northeast_asia_on = {
+	}
+}
+
+rs_keep_tianchao = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_tianchao_off
+
+	rs_keep_tianchao_off = {
+	}
+
+	rs_keep_tianchao_on = {
+	}
+}
+
+rs_keep_e_hf_xiyu = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_e_hf_xiyu_off
+
+	rs_keep_e_hf_xiyu_off = {
+	}
+
+	rs_keep_e_hf_xiyu_on = {
+	}
+}
+
+rs_keep_tibet = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_tibet_off
+
+	rs_keep_tibet_off = {
+	}
+
+	rs_keep_tibet_on = {
+	}
+}
+
+rs_keep_japan = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_japan_off
+
+	rs_keep_japan_off = {
+	}
+
+	rs_keep_japan_on = {
+	}
+}
+
+rs_keep_indochina = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_indochina_off
+
+	rs_keep_indochina_off = {
+	}
+
+	rs_keep_indochina_on = {
+	}
+}
+
+rs_keep_malay_archipelago = {
+	categories = {
+		game_modes
+	}
+
+	default = rs_keep_malay_archipelago_off
+
+	rs_keep_malay_archipelago_off = {
+	}
+
+	rs_keep_malay_archipelago_on = {
+	}
+}

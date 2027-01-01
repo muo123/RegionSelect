@@ -1,0 +1,15 @@
+﻿# 由 gen_overrides.py 从当前原版生成；其余派系守卫靠原版内建机制：
+# - 惰性领主只持伯爵领，原生 common_character_validity_trigger 的
+#   highest_held_title_tier > tier_barony 已阻止其加入/创建角色派系；
+# - 角色模板另附原版内建标记 joining_faction_block。
+
+immune_to_factions_trigger = {
+	# RS: 惰性领主不能成为派系目标
+	NOT = { has_character_flag = rs_herder }
+	has_variable = {
+		# Genghis Khan is immune to factions
+		name = is_temujin
+		# Seljuk leader is immune to factions too
+		name = is_seljuk
+	}
+}

@@ -1,0 +1,39 @@
+﻿# 由 gen_overrides.py 从当前原版实时生成，只注入 rs_herder 守卫。
+
+allowed_to_be_granted_titles_by = {
+	NOT = {
+		AND = {
+			scope:liege ?= {
+				has_character_flag = rs_herder
+			}
+			scope:landed_title = { tier >= tier_barony }
+		}
+	}
+	trigger_if = {
+		limit = {
+			scope:landed_title = {
+				tier <= tier_county
+				title_province = { has_holding_type = church_holding }
+			}
+			scope:liege.rite = {
+				NOT = { rite_has_parameter = lay_clergy }
+			}
+		}
+		custom_tooltip = {
+			text = grant_title_clerical_gender_tt
+			can_be_granted_theocratic_titles_by = { RULER = scope:liege }
+		}
+	}
+	trigger_else = {
+		can_be_granted_titles_by = { RULER = scope:liege }
+	}
+}
+
+can_raid = {
+	trigger_if = {
+		limit = { exists = this }
+		NOT = { has_character_flag = rs_herder }
+	}
+	#Scripted trigger used so that we can call on the same conditions in script.
+	can_raid_trigger = yes
+}

@@ -1,0 +1,253 @@
+﻿# 区域自选 1.7.0：区域判定与池子控制
+# rs_county_kept 是 county 头衔作用域；rs_province_kept 是省份作用域；rs_char_kept 是角色作用域。
+
+rs_macro_west_europe = {
+	OR = {
+		empire ?= title:e_britannia
+		empire ?= title:e_france
+		empire ?= title:e_hre
+		empire ?= title:e_spain
+		empire ?= title:e_germany
+	}
+}
+
+rs_macro_north_europe = {
+	empire ?= title:e_scandinavia
+}
+
+rs_macro_east_europe = {
+	OR = {
+		empire ?= title:e_carpathia
+		empire ?= title:e_russia
+		empire ?= title:e_wendish_empire
+		empire ?= title:e_west_slavia
+		empire ?= title:e_caspian-pontic_steppe
+		empire ?= title:e_volga-ural
+	}
+}
+
+rs_macro_south_europe = {
+	OR = {
+		empire ?= title:e_byzantium
+		empire ?= title:e_italy
+	}
+}
+
+rs_macro_west_africa = {
+	OR = {
+		empire ?= title:e_guinea
+		empire ?= title:e_kanem_bornu
+		empire ?= title:e_mali
+	}
+}
+
+rs_macro_north_africa = {
+	empire ?= title:e_maghreb
+}
+
+rs_macro_east_africa = {
+	OR = {
+		empire ?= title:e_abyssinia
+		empire ?= title:e_azania
+	}
+}
+
+rs_macro_central_asia = {
+	OR = {
+		empire ?= title:e_turan
+		empire ?= title:e_tartaria
+		empire ?= title:e_kara_khitai
+	}
+}
+
+rs_macro_west_asia = {
+	OR = {
+		empire ?= title:e_arabia
+		empire ?= title:e_persia
+	}
+}
+
+rs_macro_north_asia = {
+	OR = {
+		empire ?= title:e_siberia
+		empire ?= title:e_mongolia
+		empire ?= title:e_kirghiz_khanate
+	}
+}
+
+rs_macro_south_asia = {
+	OR = {
+		empire ?= title:e_bengal
+		empire ?= title:e_deccan
+		empire ?= title:e_rajastan
+	}
+}
+
+rs_macro_northeast_asia = {
+	OR = {
+		empire ?= title:e_goryeo
+		empire ?= title:e_andong
+		empire ?= title:e_amur
+	}
+}
+
+rs_macro_tianchao = {
+	OR = {
+		empire ?= title:e_zhongyuan
+		empire ?= title:e_jingyang
+		empire ?= title:e_liangyi
+		empire ?= title:e_lingnan
+		empire ?= title:e_yongliang
+	}
+}
+
+rs_macro_e_hf_xiyu = {
+	OR = {
+		AND = {
+			kingdom = title:k_khotan
+			NOT = { title:k_khotan.empire = title:e_turan }
+			current_date < 1137.1.1
+		}
+		AND = {
+			kingdom = title:k_dzungaria
+			NOT = { title:k_dzungaria.empire = title:e_tartaria }
+			current_date < 1170.6.1
+		}
+	}
+}
+
+rs_macro_tibet = {
+	empire ?= title:e_tibet
+}
+
+rs_macro_japan = {
+	empire ?= title:e_japan
+}
+
+rs_macro_indochina = {
+	OR = {
+		empire ?= title:e_kambuja
+		empire ?= title:e_suvarnabhumi
+	}
+}
+
+rs_macro_malay_archipelago = {
+	OR = {
+		empire ?= title:e_nusantara
+		empire ?= title:e_srivijaya
+	}
+}
+
+# county 头衔作用域：该区被勾选保留；未勾选任何大区时全局变量 rs_active 不存在，直接 false。
+rs_county_kept = {
+	has_global_variable = rs_active
+	OR = {
+		AND = {
+			has_game_rule = rs_keep_west_europe_on
+			rs_macro_west_europe = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_north_europe_on
+			rs_macro_north_europe = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_east_europe_on
+			rs_macro_east_europe = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_south_europe_on
+			rs_macro_south_europe = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_west_africa_on
+			rs_macro_west_africa = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_north_africa_on
+			rs_macro_north_africa = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_east_africa_on
+			rs_macro_east_africa = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_central_asia_on
+			rs_macro_central_asia = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_west_asia_on
+			rs_macro_west_asia = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_north_asia_on
+			rs_macro_north_asia = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_south_asia_on
+			rs_macro_south_asia = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_northeast_asia_on
+			rs_macro_northeast_asia = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_tianchao_on
+			rs_macro_tianchao = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_e_hf_xiyu_on
+			rs_macro_e_hf_xiyu = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_tibet_on
+			rs_macro_tibet = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_japan_on
+			rs_macro_japan = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_indochina_on
+			rs_macro_indochina = yes
+		}
+		AND = {
+			has_game_rule = rs_keep_malay_archipelago_on
+			rs_macro_malay_archipelago = yes
+		}
+	}
+}
+
+# 省份作用域：未启用（一条规则都没勾）时全图都算保留 -> 池子逻辑完全保持原版
+rs_province_kept = {
+	OR = {
+		NOT = { has_global_variable = rs_active }
+		county ?= { rs_county_kept = yes }
+	}
+}
+
+# 角色作用域：玩家本人、握有保留区郡的领主、位于保留区的无地者均保留
+rs_char_kept = {
+	OR = {
+		is_ai = no
+		any_held_title = {
+			tier = tier_county
+			NOT = { is_landless_type_title = yes }
+			rs_county_kept = yes
+		}
+		location ?= {
+			rs_province_kept = yes
+		}
+	}
+}
+
+# 覆盖原版一行式触发器（原块仅 number_of_characters_in_pool >= full_pool_size）：
+# 启用大区限制时，非保留区省份视作池子已满，不再生成/迁入池子角色。
+local_pool_is_full_trigger = {
+	OR = {
+		number_of_characters_in_pool >= full_pool_size
+		AND = {
+			has_global_variable = rs_active
+			NOT = { rs_province_kept = yes }
+		}
+	}
+}

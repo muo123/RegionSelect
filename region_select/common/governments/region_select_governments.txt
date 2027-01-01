@@ -1,0 +1,61 @@
+﻿# 惰性大区领主政体：封建机制外壳 + 城堡，避免原版牧民政体的牧群和强制转游牧规则。
+rs_herder_government = {
+	generated_character_template = rs_herder_character
+
+	government_rules = {
+		create_cadet_branches = no
+		rulers_should_have_dynasty = no
+		dynasty_named_realms = no
+		legitimacy = no
+		allow_accolades = no
+		court_generate_spouses = no
+		council = no
+		deny_powerful_vassal = yes
+		redirects_wars_to_overlord = yes
+		buildings = no
+		distribution_trade_routes = no
+	}
+
+	royal_court = none
+	primary_holding = castle_holding
+	valid_holdings = { castle_holding city_holding church_holding tribal_holding temple_citadel_holding }
+	required_county_holdings = { castle_holding }
+
+	character_modifier = {
+		knight_limit = -100
+		accolades = -100
+		men_at_arms_limit = -100
+		domain_limit = 10000
+		popular_opinion_add = 100
+		monthly_income_mult = -1
+		ai_war_chance = -1
+		fertility = -1
+	}
+
+	ai = {
+		use_lifestyle = no
+		arrange_marriage = no
+		use_goals = no
+		use_decisions = no
+		use_scripted_guis = no
+		use_legends = no
+		perform_religious_reformation = no
+	}
+
+	vassal_contract_group = feudal_vassal
+
+	flags = {
+		government_is_feudal
+		government_is_settled
+		government_uses_domain_limit
+		cannot_be_vassal_or_liege
+	}
+
+	mechanic_type = feudal
+	is_mechanic_type_default = no
+
+	possible_grant_vassal_governments = { theocracy_government ecclesiastical_government }
+
+	realm_mask_offset = { 0.0 0.01 }
+	realm_mask_scale = { 1 1 }
+}

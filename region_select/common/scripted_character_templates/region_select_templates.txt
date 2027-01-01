@@ -1,0 +1,10 @@
+﻿rs_herder_character = {
+	age = { 30 50 }
+	random_traits = no
+
+	after_creation = {
+		add_character_flag = rs_herder
+		add_character_flag = joining_faction_block
+		add_trait = immortal
+	}
+}
