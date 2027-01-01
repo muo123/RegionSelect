@@ -127,38 +127,61 @@ def build_game_rules():
 
 
 def build_loc(lang):
-    cn_map = {m[0]: m[1] for m in MACROS}
-    en_map = {m[0]: m[2] for m in MACROS}
     lines = ["l_simp_chinese:" if lang == "cn" else "l_english:", ""]
     for idx, (slug, cn, en, _, _) in enumerate(MACROS, 1):
         if lang == "cn":
             members = "、".join(EMP_CN[e] for e in MACRO_EMPS[slug]) + (
-                "、日耳曼（法理兼容）" if slug == "west_europe" else "")
+                "、日耳曼" if slug == "west_europe" else "")
             if slug == "e_hf_xiyu":
-                members = "西域（汉番法理帝国，随年份转移）"
+                members = "西域"
             lines += [
                 f' rule_rs_keep_{slug}: "{idx:02d} {cn}"',
                 f' setting_rs_keep_{slug}_on: "游玩区域"',
-                f' setting_rs_keep_{slug}_on_desc: "保留该大区，含：{members}。"',
+                f' setting_rs_keep_{slug}_on_desc: "保留该大区：{members}。"',
                 f' setting_rs_keep_{slug}_off: "非游玩区域"',
-                f' setting_rs_keep_{slug}_off_desc: "清空该大区，含：{members}（由一个大区领主统一持有；可用战争攻打）。"',
+                f' setting_rs_keep_{slug}_off_desc: "清空该大区：{members}。"',
             ]
         else:
             members = ", ".join(EMP_EN[e] for e in MACRO_EMPS[slug]) + (
                 ", Germany" if slug == "west_europe" else "")
             if slug == "e_hf_xiyu":
-                members = "Xiyu (de jure empire from HanFan mod; shifts by year)"
+                members = "Xiyu"
             lines += [
                 f' rule_rs_keep_{slug}: "{idx:02d} {en}"',
                 f' setting_rs_keep_{slug}_on: "Playable region"',
-                f' setting_rs_keep_{slug}_on_desc: "Keep this macro-region: {members}."',
+                f' setting_rs_keep_{slug}_on_desc: "Keep this region: {members}."',
                 f' setting_rs_keep_{slug}_off: "Non-playable region"',
-                f' setting_rs_keep_{slug}_off_desc: "Clear this macro-region: {members} (held by one regional holder; can be conquered by war)."',
+                f' setting_rs_keep_{slug}_off_desc: "Clear this region: {members}."',
             ]
-    lines += [
-        f' {GOV_KEY}: "{"惰性领主" if lang == "cn" else "Inert Holder"}"',
-        f' {LAW_KEY}: "{"永久领主继承" if lang == "cn" else "Perpetual Succession"}"',
-    ]
+    # CK3 政体/法律在不同界面会分别读取主键、_adjective、_realm、_desc、_with_icon、_subname、_effects 等键；
+    # 少配任何一个后缀键，对应界面都会直接显示原始键名。
+    lines += (
+        [
+            f' {GOV_KEY}: "区域领主政体"',
+            f' {GOV_KEY}_with_icon: "${GOV_KEY}$"',
+            f' {GOV_KEY}_adjective: "区域领主"',
+            f' {GOV_KEY}_realm: "领主辖区"',
+            f' {GOV_KEY}_desc: "该区域领主统一持有本大区的大片领地，不主动参与扩张、外交或派系斗争。玩家仍可宣战攻打其领地。"',
+            f' {GOV_KEY}_vassals_label: "领主直辖"',
+            f' {GOV_KEY}_filter_option: "${GOV_KEY}$"',
+            f' {GOV_KEY}_filter_option_desc: "仅显示使用区域领主政体的角色"',
+            f' {LAW_KEY}: "领主继承制"',
+            f' {LAW_KEY}_subname: "区域领主继承"',
+            f' {LAW_KEY}_effects: "由区域领主的继承人统一继承全部领地，保持大区归属完整。"',
+        ] if lang == "cn" else [
+            f' {GOV_KEY}: "Regional Lordship"',
+            f' {GOV_KEY}_with_icon: "${GOV_KEY}$"',
+            f' {GOV_KEY}_adjective: "Regional Lord"',
+            f' {GOV_KEY}_realm: "Lordship"',
+            f' {GOV_KEY}_desc: "This regional lord holds all counties of the region as a background domain, without expanding, plotting factions, or waging wars. You may still declare war to conquer its lands."',
+            f' {GOV_KEY}_vassals_label: "Directly held"',
+            f' {GOV_KEY}_filter_option: "${GOV_KEY}$"',
+            f' {GOV_KEY}_filter_option_desc: "Show only characters with Regional Lordship"',
+            f' {LAW_KEY}: "Lordly Succession"',
+            f' {LAW_KEY}_subname: "Regional Inheritance"',
+            f' {LAW_KEY}_effects: "All holdings pass to the regional successor, keeping the macro-region intact."',
+        ]
+    )
     return "\n".join(lines) + "\n"
 
 
@@ -218,12 +241,12 @@ def macro_geography_block(slug, indent):
             f"{indent}\tAND = {{",
             f"{indent}\t\tkingdom = title:k_khotan",
             f"{indent}\t\tNOT = {{ title:k_khotan.empire = title:e_turan }}",
-            f"{indent}\t\tcurrent_date < 1137.1.1",
+            f"{indent}\t\tgame_start_date < 1137.1.1",
             f"{indent}\t}}",
             f"{indent}\tAND = {{",
             f"{indent}\t\tkingdom = title:k_dzungaria",
             f"{indent}\t\tNOT = {{ title:k_dzungaria.empire = title:e_tartaria }}",
-            f"{indent}\t\tcurrent_date < 1170.6.1",
+            f"{indent}\t\tgame_start_date < 1170.6.1",
             f"{indent}\t}}",
             f"{indent}}}",
         ])
@@ -265,7 +288,7 @@ rs_province_kept = {
 \t}
 }
 
-# 角色作用域：玩家本人、握有保留区郡的领主、位于保留区的无地者均保留
+# 角色作用域：玩家本人、握有保留区郡者、位于保留区者、玩家近亲/配偶/廷臣均保留
 rs_char_kept = {
 \tOR = {
 \t\tis_ai = no
@@ -274,9 +297,14 @@ rs_char_kept = {
 \t\t\tNOT = { is_landless_type_title = yes }
 \t\t\trs_county_kept = yes
 \t\t}
-\t\tlocation ?= {
-\t\t\trs_province_kept = yes
+\t\ttrigger_if = {
+\t\t\tlimit = { exists = location }
+\t\t\tlocation = { rs_province_kept = yes }
 \t\t}
+\t\ttrigger_else = { always = no }
+\t\tany_close_family_member = { is_ai = no }
+\t\tany_spouse = { is_ai = no }
+\t\tliege_or_court_owner ?= { is_ai = no }
 \t}
 }
 
@@ -367,7 +395,7 @@ def build_law():
     return f"""# 大区领主继承法：兜底防止引擎默认分割继承法换政体时误挂。
 {LAW_KEY} = {{
 \tlaw_group_type = succession_order_laws
-\tindex = 35
+\tindex = 100
 
 \tcan_keep = {{ has_government = {GOV_KEY} }}
 \tcan_have = {{ has_government = {GOV_KEY} }}
@@ -388,6 +416,7 @@ def build_template():
     # 不掷随机特质/属性，创建极快；自带原版内建派系屏蔽标记 joining_faction_block。
     return f"""rs_herder_character = {{
 \tage = {{ 30 50 }}
+\tgender_female_chance = 50
 \trandom_traits = no
 
 \tafter_creation = {{
@@ -414,6 +443,7 @@ def build_setup_effects(sample_counties):
             "\t\tlimit = { NOT = { has_game_rule = rs_keep_" + slug + "_on } NOT = { exists = global_var:rs_herder_" + slug + " } }",
             "\t\tcreate_character = {",
             "\t\t\ttemplate = rs_herder_character",
+            "\t\t\tgender_female_chance = 50",
             f"\t\t\tlocation = title:{sc}.title_province",
             f"\t\t\tculture = title:{sc}.title_province.culture",
             f"\t\t\tfaith = title:{sc}.title_province.faith",
@@ -430,141 +460,164 @@ def build_setup_effects(sample_counties):
     lines.append("}\n")
     parts.append("\n".join(lines))
 
-    # 2) 一次性把非保留、非玩家持有的郡的所有领地省份改城堡（单次平铺循环，无换手嵌套）
-    parts.append("""# 把非保留郡的城堡化只做这一遍（之后不再重复改类型）
-rs_convert_nonkept_holdings = {
-\tevery_county = {
-\t\tlimit = {
-\t\t\tNOT = { rs_county_kept = yes }
-\t\t\tNOT = { holder ?= { is_ai = no } }
-\t\t}
-\t\tevery_county_province = {
-\t\t\tif = {
-\t\t\t\tlimit = { has_holding = yes NOT = { has_holding_type = castle_holding } }
-\t\t\t\tset_holding_type = castle_holding
-\t\t\t}
-\t\t}
-\t}
-}
-""")
-
-    # 3) 每大区：先给一块起点郡 -> 换政体/独立 -> 单次上下文批量转剩余郡
+    # 安全闸：全部未勾选大区都拿到领主后，rs_holders_ok 才保留
+    check_lines = [
+        "# 安全闸：只要有一个未勾选大区缺领主，后续破坏性清理一律不执行",
+        "rs_check_holders_ready = {",
+        "\tset_global_variable = { name = rs_holders_ok value = yes }",
+    ]
     for slug in SLUGS:
-        gv = f"global_var:rs_herder_{slug}"
-        change = f"rs_chg_{slug}"
-        parts.append(f"""if = {{
-\tlimit = {{ NOT = {{ has_game_rule = rs_keep_{slug}_on }} exists = {gv} }}
-\t# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-\tcreate_title_and_vassal_change = {{ type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }}
-\trandom_county = {{
-\t\tlimit = {{
-\t\t\trs_macro_{slug} = yes
-\t\t\tNOT = {{ rs_county_kept = yes }}
-\t\t\tNOT = {{ holder ?= {{ is_ai = no }} }}
-\t\t}}
-\t\tchange_title_holder = {{
-\t\t\tholder = {gv}
-\t\t\tchange = scope:rs_seed_change
-\t\t\ttake_baronies = yes
-\t\t}}
-\t}}
-\tresolve_title_and_vassal_change = scope:rs_seed_change
+        check_lines += [
+            "\tif = {",
+            f"\t\tlimit = {{ NOT = {{ has_game_rule = rs_keep_{slug}_on }} NOT = {{ exists = global_var:rs_herder_{slug} }} }}",
+            "\t\tremove_global_variable = rs_holders_ok",
+            "\t}",
+        ]
+    check_lines.append("}\n")
+    parts.append("\n".join(check_lines))
 
-\t# 3b. 换政体、上继承法、独立
-\t{gv} = {{
-\t\tif = {{
-\t\t\tlimit = {{ is_landed = yes }}
-\t\t\tif = {{
-\t\t\t\tlimit = {{ liege != this }}
-\t\t\t\tcreate_title_and_vassal_change = {{ type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }}
-\t\t\t\tbecomes_independent = {{ change = scope:rs_ind_change }}
-\t\t\t\tresolve_title_and_vassal_change = scope:rs_ind_change
-\t\t\t}}
-\t\t\tchange_government = {GOV_KEY}
-\t\t\tif = {{ limit = {{ NOT = {{ has_realm_law = {LAW_KEY} }} }} add_realm_law_skip_effects = {LAW_KEY} }}
-\t\t}}
-\t}}
+    # 2) 一次性把非保留、非玩家郡的非城堡地产改城堡（不动玩家本人持有的男爵领）
+    convert_block = '''# 把非保留郡的城堡化只做这一遍（跳过玩家亲自持有的男爵领省份）
+rs_convert_nonkept_holdings = {
+	every_county = {
+		limit = {
+			NOT = { rs_county_kept = yes }
+			NOT = { holder ?= { is_ai = no } }
+		}
+		every_county_province = {
+			if = {
+				limit = {
+					has_holding = yes
+					NOT = { has_holding_type = castle_holding }
+					NOT = { barony ?= { holder ?= { is_ai = no } } }
+				}
+				set_holding_type = castle_holding
+			}
+		}
+	}
+}
+'''
+    parts.append(convert_block)
 
-\t# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
-\tcreate_title_and_vassal_change = {{ type = granted add_claim_on_loss = no save_scope_as = {change} }}
-\tevery_county = {{
-\t\tlimit = {{
-\t\t\trs_macro_{slug} = yes
-\t\t\tNOT = {{ rs_county_kept = yes }}
-\t\t\tNOT = {{ holder ?= {{ is_ai = no }} }}
-\t\t\tNOT = {{ holder ?= {{ has_character_flag = {CHAR_FLAG} }} }}
-\t\t}}
-\t\tchange_title_holder = {{
-\t\t\tholder = {gv}
-\t\t\tchange = scope:{change}
-\t\t\ttake_baronies = yes
-\t\t}}
-\t}}
-\tresolve_title_and_vassal_change = scope:{change}
-}}
-""")
-    # 把上面的逐块 if 装进一个 rs_assign_counties 效果里
-    assign_body = "\n".join(parts[3:])
-    parts = parts[:3] + ["rs_assign_counties_to_buckets = {\n" + assign_body + "}\n"]
+    # 3) 每大区：起点郡 -> 换政体/独立 -> 单次上下文批量收郡 -> 政体与独立复核
+    blocks = []
+    tpl = '''if = {
+	limit = { NOT = { has_game_rule = rs_keep___SLUG___on } exists = __GV__ }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = __SEED_CHG__ }
+	random_county = {
+		limit = {
+			rs_macro___SLUG__ = yes
+			NOT = { rs_county_kept = yes }
+			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+		}
+		change_title_holder = {
+			holder = __GV__
+			change = scope:__SEED_CHG__
+			take_baronies = yes
+		}
+	}
+	resolve_title_and_vassal_change = scope:__SEED_CHG__
 
-    # 4) 清掉区外原领主剩下的空头衔（公国/王国/帝国/无地团头衔），再统一清人一次
-    parts.append(f"""# 区外空头衔销毁（此时区外非保留郡和城堡已全部归大区领主，原领主已无地）
-rs_destroy_nonkept_shell_titles = {{
-\tevery_living_character = {{
-\t\tlimit = {{
-\t\t\tNOT = {{ has_character_flag = {CHAR_FLAG} }}
-\t\t\tis_ai = yes
-\t\t\tNOT = {{
-\t\t\t\tany_held_title = {{
-\t\t\t\t\ttier = tier_county
-\t\t\t\t\tNOT = {{ is_landless_type_title = yes }}
-\t\t\t\t\trs_county_kept = yes
-\t\t\t\t}}
-\t\t\t}}
-\t\t}}
-\t\tsave_temporary_scope_as = rs_shell_owner
-\t\tevery_held_title = {{
-\t\t\tlimit = {{
-\t\t\t\tOR = {{
-\t\t\t\t\ttier >= tier_duchy
-\t\t\t\t\tis_landless_type_title = yes
-\t\t\t\t}}
-\t\t\t}}
-\t\t\tsave_temporary_scope_as = rs_shell_title
-\t\t\tscope:rs_shell_owner = {{ destroy_title = scope:rs_shell_title }}
-\t\t}}
-\t}}
-}}
+	# 3b. 换政体、上继承法、独立
+	__GV__ = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = __IND_CHG__ }
+				becomes_independent = { change = scope:__IND_CHG__ }
+				resolve_title_and_vassal_change = scope:__IND_CHG__
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 
-# 只杀一遍：区外且无保留区土地、非玩家、非大区领主的人（均已无地，不触发土地继承链）
-rs_cull_outside_characters = {{
-\tevery_living_character = {{
-\t\tlimit = {{
-\t\t\tis_alive = yes
-\t\t\tNOT = {{ has_character_flag = {CHAR_FLAG} }}
-\t\t\tNOT = {{ rs_char_kept = yes }}
-\t\t}}
-\t\tdeath = {{ death_reason = death_disappearance }}
-\t}}
-}}
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = __BATCH_CHG__ }
+	every_county = {
+		limit = {
+			rs_macro___SLUG__ = yes
+			NOT = { rs_county_kept = yes }
+			NOT = { holder ?= { is_ai = no } }
+			NOT = { holder ?= { has_character_flag = rs_herder } }
+		}
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = __GV__ change = scope:__BATCH_CHG__ take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = __GV__ change = scope:__BATCH_CHG__ take_baronies = yes }
+		}
+	}
+	resolve_title_and_vassal_change = scope:__BATCH_CHG__
 
-# 池子角色单独放最后扫一次；location ?= 对未落位角色是 null-safe 的，不会中断前面的步骤
-rs_cull_pool_last = {{
-\tevery_pool_character = {{
-\t\tlimit = {{
-\t\t\tis_alive = yes
-\t\t\tNOT = {{ has_character_flag = {CHAR_FLAG} }}
-\t\t\tlocation ?= {{
-\t\t\t\tNOT = {{ rs_province_kept = yes }}
-\t\t\t}}
-\t\t}}
-\t\tdeath = {{ death_reason = death_disappearance }}
-\t}}
-}}
-""")
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	__GV__ = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = __IND2_CHG__ }
+				becomes_independent = { change = scope:__IND2_CHG__ }
+				resolve_title_and_vassal_change = scope:__IND2_CHG__
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
+}
+'''
+    for slug in SLUGS:
+        block = (tpl.replace("__SLUG__", slug)
+                 .replace("__GV__", "global_var:rs_herder_" + slug)
+                 .replace("__SEED_CHG__", "rs_seed_change_" + slug)
+                 .replace("__IND_CHG__", "rs_ind_change_" + slug)
+                 .replace("__BATCH_CHG__", "rs_chg_" + slug)
+                 .replace("__IND2_CHG__", "rs_ind2_change_" + slug))
+        blocks.append(block)
+    parts.append("rs_assign_counties_to_buckets = {\n" + "\n".join(blocks) + "}\n")
 
-    # 5) 年度直达维护（最多 17 个角色 global_var 直达，绝不全图扫描）
-    upkeep = ["# 只维护我们创建的大区领主（O(1) global_var 直达，无角色列表遍历）", "rs_herder_housekeeping_effect = {"]
+    # 4) 只销毁区外 AI 的纯公国/王国/帝国空头衔（不碰无地团/家族/domicile 特殊头衔）
+    clean_block = '''# 区外纯空头衔销毁（排除 landless_type 头衔，避免触发 domicile/家族 on_title_destroyed 边缘报错）
+rs_destroy_nonkept_shell_titles = {
+	every_living_character = {
+		limit = {
+			NOT = { has_character_flag = rs_herder }
+			is_ai = yes
+			NOT = { rs_char_kept = yes }
+		}
+		save_temporary_scope_as = rs_shell_owner
+		every_held_title = {
+			limit = {
+				tier >= tier_duchy
+				NOT = { is_landless_type_title = yes }
+			}
+			save_temporary_scope_as = rs_shell_title
+			scope:rs_shell_owner = { destroy_title = scope:rs_shell_title }
+		}
+	}
+}
+
+# 只清一遍区外普通存活角色：明确跳过池子角色（x_pool_character 不直接走 death）
+rs_cull_outside_characters = {
+	every_living_character = {
+		limit = {
+			is_alive = yes
+			is_pool_character = no
+			NOT = { has_character_flag = rs_herder }
+			NOT = { rs_char_kept = yes }
+		}
+		death = { death_reason = death_disappearance }
+	}
+}
+'''
+    parts.append(clean_block)
+
+    # 5) 年度直达维护（最多 17 个 global_var 直达领主，无全图角色遍历）
+    upkeep = ["# 只维护我们创建的大区领主（global_var 直达）", "rs_herder_housekeeping_effect = {"]
     for slug in SLUGS:
         gv = f"global_var:rs_herder_{slug}"
         upkeep += [
@@ -574,6 +627,8 @@ rs_cull_pool_last = {{
             "\t\t\tif = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }",
             "\t\t\tif = {",
             "\t\t\t\tlimit = { is_alive = yes is_landed = yes }",
+            "\t\t\t\tif = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }",
+            "\t\t\t\tif = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }",
             "\t\t\t\tsave_temporary_scope_as = rs_upkeep_lord",
             "\t\t\t\tevery_courtier_or_guest = {",
             "\t\t\t\t\tlimit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }",
@@ -591,7 +646,7 @@ rs_cull_pool_last = {{
 
 def build_on_actions():
     start_or = "\n\t\t\t".join(f"has_game_rule = rs_keep_{slug}_on" for slug in SLUGS)
-    return f"""# 区域自选 1.7.0：只挂 3 个 on_actions 列表（跨文件安全合并，不覆盖原版 effect）
+    return f'''# 区域自选 1.7.0：只挂 3 个 on_actions 列表（跨文件安全合并，不覆盖原版 effect）
 on_game_start_after_lobby = {{
 \ton_actions = {{
 \t\trs_game_start
@@ -618,28 +673,31 @@ rs_game_start = {{
 \t\t}}
 \t}}
 \teffect = {{
-\t\tset_global_variable = {{ name = rs_active value = yes }}
 \t\tset_global_variable = {{ name = rs_initializing value = yes }}
-
 \t\trs_create_bucket_holders = yes
-\t\trs_convert_nonkept_holdings = yes
-\t\trs_assign_counties_to_buckets = yes
-\t\trs_destroy_nonkept_shell_titles = yes
-\t\trs_cull_outside_characters = yes
-\t\t# 池子清理最后跑；即使引擎对个别未落位池子角色提示日志也不影响前面结果
-\t\trs_cull_pool_last = yes
-\t\trs_herder_housekeeping_effect = yes
-
+\t\trs_check_holders_ready = yes
+\t\t# 只有全部背景领主成功创建，才开启清理；否则保持原版世界不破坏
+\t\tif = {{
+\t\t\tlimit = {{ has_global_variable = rs_holders_ok }}
+\t\t\tset_global_variable = {{ name = rs_active value = yes }}
+\t\t\trs_convert_nonkept_holdings = yes
+\t\t\trs_assign_counties_to_buckets = yes
+\t\t\trs_destroy_nonkept_shell_titles = yes
+\t\t\trs_cull_outside_characters = yes
+\t\t\trs_herder_housekeeping_effect = yes
+\t\t\tset_global_variable = {{ name = rs_done value = yes }}
+\t\t}}
+\t\tremove_global_variable = rs_holders_ok
 \t\tremove_global_variable = rs_initializing
-\t\tset_global_variable = {{ name = rs_done value = yes }}
 \t}}
 }}
 
-# 只在“原持有人是大区领主”的继承瞬间触发（O(1) 判标记），正常保留区继承第一行即跳过
+# 只在“AI 继承原背景领主的头衔”瞬间触发（原版仅死亡继承触发，战争征服不走这里；额外加 is_ai = yes 双保险）
 rs_inheritance_guard = {{
 \ttrigger = {{
 \t\thas_global_variable = rs_active
 \t\tNOT = {{ has_global_variable = rs_initializing }}
+\t\tis_ai = yes
 \t\tscope:title.tier >= tier_barony
 \t\tscope:title.previous_holder ?= {{ has_character_flag = {CHAR_FLAG} }}
 \t\tNOT = {{ has_character_flag = {CHAR_FLAG} }}
@@ -665,12 +723,11 @@ rs_yearly_upkeep = {{
 \t\trs_herder_housekeeping_effect = yes
 \t}}
 }}
-"""
+'''
 
 
 def build_descriptor(workshop=False):
     # 默认直接生成干净的正式发布 descriptor（正式名称、无 remote_file_id），可直接上传 GitHub。
-    # 本地启动器靠 Paradox mod 根目录的 region_select.mod 索引指向它，索引名标“（本地测试）”便于区分工坊版。
     base = (
         f'version="{VERSION}"\n'
         'tags={\n\t"Gameplay"\n\t"Alternative History"\n}\n'

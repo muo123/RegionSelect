@@ -5,6 +5,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_west_europe_on } NOT = { exists = global_var:rs_herder_west_europe } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_aachen.title_province
 			culture = title:c_aachen.title_province.culture
 			faith = title:c_aachen.title_province.faith
@@ -21,6 +22,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_north_europe_on } NOT = { exists = global_var:rs_herder_north_europe } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_aalborg.title_province
 			culture = title:c_aalborg.title_province.culture
 			faith = title:c_aalborg.title_province.faith
@@ -37,6 +39,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_east_europe_on } NOT = { exists = global_var:rs_herder_east_europe } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_abauj.title_province
 			culture = title:c_abauj.title_province.culture
 			faith = title:c_abauj.title_province.faith
@@ -53,6 +56,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_south_europe_on } NOT = { exists = global_var:rs_herder_south_europe } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_abkhazia.title_province
 			culture = title:c_abkhazia.title_province.culture
 			faith = title:c_abkhazia.title_province.faith
@@ -69,6 +73,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_west_africa_on } NOT = { exists = global_var:rs_herder_west_africa } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_abomey.title_province
 			culture = title:c_abomey.title_province.culture
 			faith = title:c_abomey.title_province.faith
@@ -85,6 +90,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_north_africa_on } NOT = { exists = global_var:rs_herder_north_africa } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_agadir.title_province
 			culture = title:c_agadir.title_province.culture
 			faith = title:c_agadir.title_province.faith
@@ -101,6 +107,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_east_africa_on } NOT = { exists = global_var:rs_herder_east_africa } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_abu_hammad.title_province
 			culture = title:c_abu_hammad.title_province.culture
 			faith = title:c_abu_hammad.title_province.faith
@@ -117,6 +124,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_central_asia_on } NOT = { exists = global_var:rs_herder_central_asia } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_abugan.title_province
 			culture = title:c_abugan.title_province.culture
 			faith = title:c_abugan.title_province.faith
@@ -133,6 +141,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_west_asia_on } NOT = { exists = global_var:rs_herder_west_asia } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_abbadan.title_province
 			culture = title:c_abbadan.title_province.culture
 			faith = title:c_abbadan.title_province.faith
@@ -149,6 +158,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_north_asia_on } NOT = { exists = global_var:rs_herder_north_asia } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_EM_doodonon.title_province
 			culture = title:c_EM_doodonon.title_province.culture
 			faith = title:c_EM_doodonon.title_province.faith
@@ -165,6 +175,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_south_asia_on } NOT = { exists = global_var:rs_herder_south_asia } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_acalapura.title_province
 			culture = title:c_acalapura.title_province.culture
 			faith = title:c_acalapura.title_province.faith
@@ -181,6 +192,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_northeast_asia_on } NOT = { exists = global_var:rs_herder_northeast_asia } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_BAL_anbyeon.title_province
 			culture = title:c_BAL_anbyeon.title_province.culture
 			faith = title:c_BAL_anbyeon.title_province.faith
@@ -197,6 +209,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_tianchao_on } NOT = { exists = global_var:rs_herder_tianchao } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_alxa.title_province
 			culture = title:c_alxa.title_province.culture
 			faith = title:c_alxa.title_province.faith
@@ -213,6 +226,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_e_hf_xiyu_on } NOT = { exists = global_var:rs_herder_e_hf_xiyu } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_agairik.title_province
 			culture = title:c_agairik.title_province.culture
 			faith = title:c_agairik.title_province.faith
@@ -229,6 +243,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_tibet_on } NOT = { exists = global_var:rs_herder_tibet } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_aksay.title_province
 			culture = title:c_aksay.title_province.culture
 			faith = title:c_aksay.title_province.faith
@@ -245,6 +260,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_japan_on } NOT = { exists = global_var:rs_herder_japan } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_aki.title_province
 			culture = title:c_aki.title_province.culture
 			faith = title:c_aki.title_province.faith
@@ -261,6 +277,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_indochina_on } NOT = { exists = global_var:rs_herder_indochina } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_THAI_phetchaburi.title_province
 			culture = title:c_THAI_phetchaburi.title_province.culture
 			faith = title:c_THAI_phetchaburi.title_province.faith
@@ -277,6 +294,7 @@ rs_create_bucket_holders = {
 		limit = { NOT = { has_game_rule = rs_keep_malay_archipelago_on } NOT = { exists = global_var:rs_herder_malay_archipelago } }
 		create_character = {
 			template = rs_herder_character
+			gender_female_chance = 50
 			location = title:c_BOR_banjar.title_province
 			culture = title:c_BOR_banjar.title_province.culture
 			faith = title:c_BOR_banjar.title_province.faith
@@ -291,7 +309,84 @@ rs_create_bucket_holders = {
 	}
 }
 
-# 把非保留郡的城堡化只做这一遍（之后不再重复改类型）
+# 安全闸：只要有一个未勾选大区缺领主，后续破坏性清理一律不执行
+rs_check_holders_ready = {
+	set_global_variable = { name = rs_holders_ok value = yes }
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_west_europe_on } NOT = { exists = global_var:rs_herder_west_europe } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_north_europe_on } NOT = { exists = global_var:rs_herder_north_europe } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_east_europe_on } NOT = { exists = global_var:rs_herder_east_europe } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_south_europe_on } NOT = { exists = global_var:rs_herder_south_europe } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_west_africa_on } NOT = { exists = global_var:rs_herder_west_africa } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_north_africa_on } NOT = { exists = global_var:rs_herder_north_africa } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_east_africa_on } NOT = { exists = global_var:rs_herder_east_africa } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_central_asia_on } NOT = { exists = global_var:rs_herder_central_asia } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_west_asia_on } NOT = { exists = global_var:rs_herder_west_asia } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_north_asia_on } NOT = { exists = global_var:rs_herder_north_asia } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_south_asia_on } NOT = { exists = global_var:rs_herder_south_asia } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_northeast_asia_on } NOT = { exists = global_var:rs_herder_northeast_asia } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_tianchao_on } NOT = { exists = global_var:rs_herder_tianchao } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_e_hf_xiyu_on } NOT = { exists = global_var:rs_herder_e_hf_xiyu } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_tibet_on } NOT = { exists = global_var:rs_herder_tibet } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_japan_on } NOT = { exists = global_var:rs_herder_japan } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_indochina_on } NOT = { exists = global_var:rs_herder_indochina } }
+		remove_global_variable = rs_holders_ok
+	}
+	if = {
+		limit = { NOT = { has_game_rule = rs_keep_malay_archipelago_on } NOT = { exists = global_var:rs_herder_malay_archipelago } }
+		remove_global_variable = rs_holders_ok
+	}
+}
+
+# 把非保留郡的城堡化只做这一遍（跳过玩家亲自持有的男爵领省份）
 rs_convert_nonkept_holdings = {
 	every_county = {
 		limit = {
@@ -300,7 +395,11 @@ rs_convert_nonkept_holdings = {
 		}
 		every_county_province = {
 			if = {
-				limit = { has_holding = yes NOT = { has_holding_type = castle_holding } }
+				limit = {
+					has_holding = yes
+					NOT = { has_holding_type = castle_holding }
+					NOT = { barony ?= { holder ?= { is_ai = no } } }
+				}
 				set_holding_type = castle_holding
 			}
 		}
@@ -310,21 +409,22 @@ rs_convert_nonkept_holdings = {
 rs_assign_counties_to_buckets = {
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_west_europe_on } exists = global_var:rs_herder_west_europe }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_west_europe }
 	random_county = {
 		limit = {
 			rs_macro_west_europe = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_west_europe
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_west_europe
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_west_europe
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_west_europe = {
@@ -332,16 +432,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_west_europe }
+				becomes_independent = { change = scope:rs_ind_change_west_europe }
+				resolve_title_and_vassal_change = scope:rs_ind_change_west_europe
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_west_europe }
 	every_county = {
 		limit = {
@@ -350,32 +450,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_west_europe
-			change = scope:rs_chg_west_europe
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_west_europe change = scope:rs_chg_west_europe take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_west_europe change = scope:rs_chg_west_europe take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_west_europe
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_west_europe = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_west_europe }
+				becomes_independent = { change = scope:rs_ind2_change_west_europe }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_west_europe
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_north_europe_on } exists = global_var:rs_herder_north_europe }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_north_europe }
 	random_county = {
 		limit = {
 			rs_macro_north_europe = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_north_europe
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_north_europe
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_north_europe
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_north_europe = {
@@ -383,16 +501,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_north_europe }
+				becomes_independent = { change = scope:rs_ind_change_north_europe }
+				resolve_title_and_vassal_change = scope:rs_ind_change_north_europe
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_north_europe }
 	every_county = {
 		limit = {
@@ -401,32 +519,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_north_europe
-			change = scope:rs_chg_north_europe
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_north_europe change = scope:rs_chg_north_europe take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_north_europe change = scope:rs_chg_north_europe take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_north_europe
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_north_europe = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_north_europe }
+				becomes_independent = { change = scope:rs_ind2_change_north_europe }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_north_europe
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_east_europe_on } exists = global_var:rs_herder_east_europe }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_east_europe }
 	random_county = {
 		limit = {
 			rs_macro_east_europe = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_east_europe
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_east_europe
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_east_europe
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_east_europe = {
@@ -434,16 +570,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_east_europe }
+				becomes_independent = { change = scope:rs_ind_change_east_europe }
+				resolve_title_and_vassal_change = scope:rs_ind_change_east_europe
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_east_europe }
 	every_county = {
 		limit = {
@@ -452,32 +588,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_east_europe
-			change = scope:rs_chg_east_europe
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_east_europe change = scope:rs_chg_east_europe take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_east_europe change = scope:rs_chg_east_europe take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_east_europe
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_east_europe = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_east_europe }
+				becomes_independent = { change = scope:rs_ind2_change_east_europe }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_east_europe
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_south_europe_on } exists = global_var:rs_herder_south_europe }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_south_europe }
 	random_county = {
 		limit = {
 			rs_macro_south_europe = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_south_europe
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_south_europe
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_south_europe
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_south_europe = {
@@ -485,16 +639,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_south_europe }
+				becomes_independent = { change = scope:rs_ind_change_south_europe }
+				resolve_title_and_vassal_change = scope:rs_ind_change_south_europe
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_south_europe }
 	every_county = {
 		limit = {
@@ -503,32 +657,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_south_europe
-			change = scope:rs_chg_south_europe
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_south_europe change = scope:rs_chg_south_europe take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_south_europe change = scope:rs_chg_south_europe take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_south_europe
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_south_europe = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_south_europe }
+				becomes_independent = { change = scope:rs_ind2_change_south_europe }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_south_europe
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_west_africa_on } exists = global_var:rs_herder_west_africa }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_west_africa }
 	random_county = {
 		limit = {
 			rs_macro_west_africa = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_west_africa
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_west_africa
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_west_africa
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_west_africa = {
@@ -536,16 +708,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_west_africa }
+				becomes_independent = { change = scope:rs_ind_change_west_africa }
+				resolve_title_and_vassal_change = scope:rs_ind_change_west_africa
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_west_africa }
 	every_county = {
 		limit = {
@@ -554,32 +726,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_west_africa
-			change = scope:rs_chg_west_africa
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_west_africa change = scope:rs_chg_west_africa take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_west_africa change = scope:rs_chg_west_africa take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_west_africa
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_west_africa = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_west_africa }
+				becomes_independent = { change = scope:rs_ind2_change_west_africa }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_west_africa
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_north_africa_on } exists = global_var:rs_herder_north_africa }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_north_africa }
 	random_county = {
 		limit = {
 			rs_macro_north_africa = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_north_africa
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_north_africa
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_north_africa
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_north_africa = {
@@ -587,16 +777,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_north_africa }
+				becomes_independent = { change = scope:rs_ind_change_north_africa }
+				resolve_title_and_vassal_change = scope:rs_ind_change_north_africa
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_north_africa }
 	every_county = {
 		limit = {
@@ -605,32 +795,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_north_africa
-			change = scope:rs_chg_north_africa
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_north_africa change = scope:rs_chg_north_africa take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_north_africa change = scope:rs_chg_north_africa take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_north_africa
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_north_africa = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_north_africa }
+				becomes_independent = { change = scope:rs_ind2_change_north_africa }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_north_africa
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_east_africa_on } exists = global_var:rs_herder_east_africa }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_east_africa }
 	random_county = {
 		limit = {
 			rs_macro_east_africa = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_east_africa
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_east_africa
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_east_africa
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_east_africa = {
@@ -638,16 +846,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_east_africa }
+				becomes_independent = { change = scope:rs_ind_change_east_africa }
+				resolve_title_and_vassal_change = scope:rs_ind_change_east_africa
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_east_africa }
 	every_county = {
 		limit = {
@@ -656,32 +864,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_east_africa
-			change = scope:rs_chg_east_africa
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_east_africa change = scope:rs_chg_east_africa take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_east_africa change = scope:rs_chg_east_africa take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_east_africa
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_east_africa = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_east_africa }
+				becomes_independent = { change = scope:rs_ind2_change_east_africa }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_east_africa
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_central_asia_on } exists = global_var:rs_herder_central_asia }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_central_asia }
 	random_county = {
 		limit = {
 			rs_macro_central_asia = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_central_asia
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_central_asia
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_central_asia
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_central_asia = {
@@ -689,16 +915,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_central_asia }
+				becomes_independent = { change = scope:rs_ind_change_central_asia }
+				resolve_title_and_vassal_change = scope:rs_ind_change_central_asia
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_central_asia }
 	every_county = {
 		limit = {
@@ -707,32 +933,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_central_asia
-			change = scope:rs_chg_central_asia
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_central_asia change = scope:rs_chg_central_asia take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_central_asia change = scope:rs_chg_central_asia take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_central_asia
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_central_asia = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_central_asia }
+				becomes_independent = { change = scope:rs_ind2_change_central_asia }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_central_asia
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_west_asia_on } exists = global_var:rs_herder_west_asia }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_west_asia }
 	random_county = {
 		limit = {
 			rs_macro_west_asia = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_west_asia
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_west_asia
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_west_asia
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_west_asia = {
@@ -740,16 +984,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_west_asia }
+				becomes_independent = { change = scope:rs_ind_change_west_asia }
+				resolve_title_and_vassal_change = scope:rs_ind_change_west_asia
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_west_asia }
 	every_county = {
 		limit = {
@@ -758,32 +1002,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_west_asia
-			change = scope:rs_chg_west_asia
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_west_asia change = scope:rs_chg_west_asia take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_west_asia change = scope:rs_chg_west_asia take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_west_asia
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_west_asia = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_west_asia }
+				becomes_independent = { change = scope:rs_ind2_change_west_asia }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_west_asia
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_north_asia_on } exists = global_var:rs_herder_north_asia }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_north_asia }
 	random_county = {
 		limit = {
 			rs_macro_north_asia = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_north_asia
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_north_asia
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_north_asia
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_north_asia = {
@@ -791,16 +1053,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_north_asia }
+				becomes_independent = { change = scope:rs_ind_change_north_asia }
+				resolve_title_and_vassal_change = scope:rs_ind_change_north_asia
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_north_asia }
 	every_county = {
 		limit = {
@@ -809,32 +1071,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_north_asia
-			change = scope:rs_chg_north_asia
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_north_asia change = scope:rs_chg_north_asia take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_north_asia change = scope:rs_chg_north_asia take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_north_asia
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_north_asia = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_north_asia }
+				becomes_independent = { change = scope:rs_ind2_change_north_asia }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_north_asia
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_south_asia_on } exists = global_var:rs_herder_south_asia }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_south_asia }
 	random_county = {
 		limit = {
 			rs_macro_south_asia = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_south_asia
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_south_asia
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_south_asia
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_south_asia = {
@@ -842,16 +1122,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_south_asia }
+				becomes_independent = { change = scope:rs_ind_change_south_asia }
+				resolve_title_and_vassal_change = scope:rs_ind_change_south_asia
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_south_asia }
 	every_county = {
 		limit = {
@@ -860,32 +1140,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_south_asia
-			change = scope:rs_chg_south_asia
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_south_asia change = scope:rs_chg_south_asia take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_south_asia change = scope:rs_chg_south_asia take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_south_asia
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_south_asia = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_south_asia }
+				becomes_independent = { change = scope:rs_ind2_change_south_asia }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_south_asia
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_northeast_asia_on } exists = global_var:rs_herder_northeast_asia }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_northeast_asia }
 	random_county = {
 		limit = {
 			rs_macro_northeast_asia = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_northeast_asia
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_northeast_asia
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_northeast_asia
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_northeast_asia = {
@@ -893,16 +1191,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_northeast_asia }
+				becomes_independent = { change = scope:rs_ind_change_northeast_asia }
+				resolve_title_and_vassal_change = scope:rs_ind_change_northeast_asia
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_northeast_asia }
 	every_county = {
 		limit = {
@@ -911,32 +1209,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_northeast_asia
-			change = scope:rs_chg_northeast_asia
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_northeast_asia change = scope:rs_chg_northeast_asia take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_northeast_asia change = scope:rs_chg_northeast_asia take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_northeast_asia
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_northeast_asia = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_northeast_asia }
+				becomes_independent = { change = scope:rs_ind2_change_northeast_asia }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_northeast_asia
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_tianchao_on } exists = global_var:rs_herder_tianchao }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_tianchao }
 	random_county = {
 		limit = {
 			rs_macro_tianchao = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_tianchao
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_tianchao
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_tianchao
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_tianchao = {
@@ -944,16 +1260,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_tianchao }
+				becomes_independent = { change = scope:rs_ind_change_tianchao }
+				resolve_title_and_vassal_change = scope:rs_ind_change_tianchao
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_tianchao }
 	every_county = {
 		limit = {
@@ -962,32 +1278,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_tianchao
-			change = scope:rs_chg_tianchao
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_tianchao change = scope:rs_chg_tianchao take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_tianchao change = scope:rs_chg_tianchao take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_tianchao
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_tianchao = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_tianchao }
+				becomes_independent = { change = scope:rs_ind2_change_tianchao }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_tianchao
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_e_hf_xiyu_on } exists = global_var:rs_herder_e_hf_xiyu }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_e_hf_xiyu }
 	random_county = {
 		limit = {
 			rs_macro_e_hf_xiyu = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_e_hf_xiyu
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_e_hf_xiyu
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_e_hf_xiyu
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_e_hf_xiyu = {
@@ -995,16 +1329,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_e_hf_xiyu }
+				becomes_independent = { change = scope:rs_ind_change_e_hf_xiyu }
+				resolve_title_and_vassal_change = scope:rs_ind_change_e_hf_xiyu
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_e_hf_xiyu }
 	every_county = {
 		limit = {
@@ -1013,32 +1347,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_e_hf_xiyu
-			change = scope:rs_chg_e_hf_xiyu
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_e_hf_xiyu change = scope:rs_chg_e_hf_xiyu take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_e_hf_xiyu change = scope:rs_chg_e_hf_xiyu take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_e_hf_xiyu
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_e_hf_xiyu = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_e_hf_xiyu }
+				becomes_independent = { change = scope:rs_ind2_change_e_hf_xiyu }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_e_hf_xiyu
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_tibet_on } exists = global_var:rs_herder_tibet }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_tibet }
 	random_county = {
 		limit = {
 			rs_macro_tibet = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_tibet
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_tibet
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_tibet
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_tibet = {
@@ -1046,16 +1398,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_tibet }
+				becomes_independent = { change = scope:rs_ind_change_tibet }
+				resolve_title_and_vassal_change = scope:rs_ind_change_tibet
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_tibet }
 	every_county = {
 		limit = {
@@ -1064,32 +1416,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_tibet
-			change = scope:rs_chg_tibet
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_tibet change = scope:rs_chg_tibet take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_tibet change = scope:rs_chg_tibet take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_tibet
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_tibet = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_tibet }
+				becomes_independent = { change = scope:rs_ind2_change_tibet }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_tibet
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_japan_on } exists = global_var:rs_herder_japan }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_japan }
 	random_county = {
 		limit = {
 			rs_macro_japan = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_japan
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_japan
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_japan
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_japan = {
@@ -1097,16 +1467,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_japan }
+				becomes_independent = { change = scope:rs_ind_change_japan }
+				resolve_title_and_vassal_change = scope:rs_ind_change_japan
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_japan }
 	every_county = {
 		limit = {
@@ -1115,32 +1485,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_japan
-			change = scope:rs_chg_japan
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_japan change = scope:rs_chg_japan take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_japan change = scope:rs_chg_japan take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_japan
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_japan = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_japan }
+				becomes_independent = { change = scope:rs_ind2_change_japan }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_japan
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_indochina_on } exists = global_var:rs_herder_indochina }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_indochina }
 	random_county = {
 		limit = {
 			rs_macro_indochina = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_indochina
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_indochina
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_indochina
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_indochina = {
@@ -1148,16 +1536,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_indochina }
+				becomes_independent = { change = scope:rs_ind_change_indochina }
+				resolve_title_and_vassal_change = scope:rs_ind_change_indochina
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_indochina }
 	every_county = {
 		limit = {
@@ -1166,32 +1554,50 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_indochina
-			change = scope:rs_chg_indochina
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_indochina change = scope:rs_chg_indochina take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_indochina change = scope:rs_chg_indochina take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_indochina
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_indochina = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_indochina }
+				becomes_independent = { change = scope:rs_ind2_change_indochina }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_indochina
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 
 if = {
 	limit = { NOT = { has_game_rule = rs_keep_malay_archipelago_on } exists = global_var:rs_herder_malay_archipelago }
-	# 3a. 起点郡（只给 1 块，让领主有地，随后才能合法换政体）
-	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change }
+	# 3a. 起点郡（不含玩家男爵领的干净郡，让领主有地）
+	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_seed_change_malay_archipelago }
 	random_county = {
 		limit = {
 			rs_macro_malay_archipelago = yes
 			NOT = { rs_county_kept = yes }
 			NOT = { holder ?= { is_ai = no } }
+			NOT = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
 		}
 		change_title_holder = {
 			holder = global_var:rs_herder_malay_archipelago
-			change = scope:rs_seed_change
+			change = scope:rs_seed_change_malay_archipelago
 			take_baronies = yes
 		}
 	}
-	resolve_title_and_vassal_change = scope:rs_seed_change
+	resolve_title_and_vassal_change = scope:rs_seed_change_malay_archipelago
 
 	# 3b. 换政体、上继承法、独立
 	global_var:rs_herder_malay_archipelago = {
@@ -1199,16 +1605,16 @@ if = {
 			limit = { is_landed = yes }
 			if = {
 				limit = { liege != this }
-				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change }
-				becomes_independent = { change = scope:rs_ind_change }
-				resolve_title_and_vassal_change = scope:rs_ind_change
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind_change_malay_archipelago }
+				becomes_independent = { change = scope:rs_ind_change_malay_archipelago }
+				resolve_title_and_vassal_change = scope:rs_ind_change_malay_archipelago
 			}
-			change_government = rs_herder_government
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
 			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 		}
 	}
 
-	# 3c. 本大区其余全部非保留郡：共用一个上下文批量转移，take_baronies 直接带上所有城堡
+	# 3c. 本大区其余非保留郡批量转移（含玩家男爵领的郡用 take_baronies = no 保住玩家男爵领）
 	create_title_and_vassal_change = { type = granted add_claim_on_loss = no save_scope_as = rs_chg_malay_archipelago }
 	every_county = {
 		limit = {
@@ -1217,37 +1623,46 @@ if = {
 			NOT = { holder ?= { is_ai = no } }
 			NOT = { holder ?= { has_character_flag = rs_herder } }
 		}
-		change_title_holder = {
-			holder = global_var:rs_herder_malay_archipelago
-			change = scope:rs_chg_malay_archipelago
-			take_baronies = yes
+		if = {
+			limit = { any_county_province = { barony ?= { holder ?= { is_ai = no } } } }
+			change_title_holder = { holder = global_var:rs_herder_malay_archipelago change = scope:rs_chg_malay_archipelago take_baronies = no }
+		}
+		else = {
+			change_title_holder = { holder = global_var:rs_herder_malay_archipelago change = scope:rs_chg_malay_archipelago take_baronies = yes }
 		}
 	}
 	resolve_title_and_vassal_change = scope:rs_chg_malay_archipelago
+
+	# 3d. 后置复核：保证领主仍独立、政体与继承法已生效
+	global_var:rs_herder_malay_archipelago = {
+		if = {
+			limit = { is_landed = yes }
+			if = {
+				limit = { liege != this }
+				create_title_and_vassal_change = { type = independency add_claim_on_loss = no save_scope_as = rs_ind2_change_malay_archipelago }
+				becomes_independent = { change = scope:rs_ind2_change_malay_archipelago }
+				resolve_title_and_vassal_change = scope:rs_ind2_change_malay_archipelago
+			}
+			if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+			if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
+		}
+	}
 }
 }
 
-# 区外空头衔销毁（此时区外非保留郡和城堡已全部归大区领主，原领主已无地）
+# 区外纯空头衔销毁（排除 landless_type 头衔，避免触发 domicile/家族 on_title_destroyed 边缘报错）
 rs_destroy_nonkept_shell_titles = {
 	every_living_character = {
 		limit = {
 			NOT = { has_character_flag = rs_herder }
 			is_ai = yes
-			NOT = {
-				any_held_title = {
-					tier = tier_county
-					NOT = { is_landless_type_title = yes }
-					rs_county_kept = yes
-				}
-			}
+			NOT = { rs_char_kept = yes }
 		}
 		save_temporary_scope_as = rs_shell_owner
 		every_held_title = {
 			limit = {
-				OR = {
-					tier >= tier_duchy
-					is_landless_type_title = yes
-				}
+				tier >= tier_duchy
+				NOT = { is_landless_type_title = yes }
 			}
 			save_temporary_scope_as = rs_shell_title
 			scope:rs_shell_owner = { destroy_title = scope:rs_shell_title }
@@ -1255,11 +1670,12 @@ rs_destroy_nonkept_shell_titles = {
 	}
 }
 
-# 只杀一遍：区外且无保留区土地、非玩家、非大区领主的人（均已无地，不触发土地继承链）
+# 只清一遍区外普通存活角色：明确跳过池子角色（x_pool_character 不直接走 death）
 rs_cull_outside_characters = {
 	every_living_character = {
 		limit = {
 			is_alive = yes
+			is_pool_character = no
 			NOT = { has_character_flag = rs_herder }
 			NOT = { rs_char_kept = yes }
 		}
@@ -1267,21 +1683,7 @@ rs_cull_outside_characters = {
 	}
 }
 
-# 池子角色单独放最后扫一次；location ?= 对未落位角色是 null-safe 的，不会中断前面的步骤
-rs_cull_pool_last = {
-	every_pool_character = {
-		limit = {
-			is_alive = yes
-			NOT = { has_character_flag = rs_herder }
-			location ?= {
-				NOT = { rs_province_kept = yes }
-			}
-		}
-		death = { death_reason = death_disappearance }
-	}
-}
-
-# 只维护我们创建的大区领主（O(1) global_var 直达，无角色列表遍历）
+# 只维护我们创建的大区领主（global_var 直达）
 rs_herder_housekeeping_effect = {
 	if = {
 		limit = { exists = global_var:rs_herder_west_europe }
@@ -1289,6 +1691,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1303,6 +1707,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1317,6 +1723,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1331,6 +1739,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1345,6 +1755,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1359,6 +1771,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1373,6 +1787,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1387,6 +1803,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1401,6 +1819,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1415,6 +1835,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1429,6 +1851,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1443,6 +1867,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1457,6 +1883,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1471,6 +1899,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1485,6 +1915,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1499,6 +1931,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1513,6 +1947,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }
@@ -1527,6 +1963,8 @@ rs_herder_housekeeping_effect = {
 			if = { limit = { is_alive = yes gold > 0 } remove_long_term_gold = gold }
 			if = {
 				limit = { is_alive = yes is_landed = yes }
+				if = { limit = { NOT = { has_government = rs_herder_government } } change_government = rs_herder_government }
+				if = { limit = { NOT = { has_realm_law = rs_herder_succession_law } } add_realm_law_skip_effects = rs_herder_succession_law }
 				save_temporary_scope_as = rs_upkeep_lord
 				every_courtier_or_guest = {
 					limit = { is_landed = no is_ai = yes NOT = { has_character_flag = rs_herder } }

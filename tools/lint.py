@@ -1,9 +1,9 @@
 import os, re, sys
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-    "region_select",
-)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_mod import OUT
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else OUT
 
 
 def balance(path):

@@ -1,5 +1,6 @@
 ﻿rs_herder_character = {
 	age = { 30 50 }
+	gender_female_chance = 50
 	random_traits = no
 
 	after_creation = {

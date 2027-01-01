@@ -1,7 +1,7 @@
 ﻿# 大区领主继承法：兜底防止引擎默认分割继承法换政体时误挂。
 rs_herder_succession_law = {
 	law_group_type = succession_order_laws
-	index = 35
+	index = 100
 
 	can_keep = { has_government = rs_herder_government }
 	can_have = { has_government = rs_herder_government }

@@ -42,28 +42,31 @@ rs_game_start = {
 		}
 	}
 	effect = {
-		set_global_variable = { name = rs_active value = yes }
 		set_global_variable = { name = rs_initializing value = yes }
-
 		rs_create_bucket_holders = yes
-		rs_convert_nonkept_holdings = yes
-		rs_assign_counties_to_buckets = yes
-		rs_destroy_nonkept_shell_titles = yes
-		rs_cull_outside_characters = yes
-		# 池子清理最后跑；即使引擎对个别未落位池子角色提示日志也不影响前面结果
-		rs_cull_pool_last = yes
-		rs_herder_housekeeping_effect = yes
-
+		rs_check_holders_ready = yes
+		# 只有全部背景领主成功创建，才开启清理；否则保持原版世界不破坏
+		if = {
+			limit = { has_global_variable = rs_holders_ok }
+			set_global_variable = { name = rs_active value = yes }
+			rs_convert_nonkept_holdings = yes
+			rs_assign_counties_to_buckets = yes
+			rs_destroy_nonkept_shell_titles = yes
+			rs_cull_outside_characters = yes
+			rs_herder_housekeeping_effect = yes
+			set_global_variable = { name = rs_done value = yes }
+		}
+		remove_global_variable = rs_holders_ok
 		remove_global_variable = rs_initializing
-		set_global_variable = { name = rs_done value = yes }
 	}
 }
 
-# 只在“原持有人是大区领主”的继承瞬间触发（O(1) 判标记），正常保留区继承第一行即跳过
+# 只在“AI 继承原背景领主的头衔”瞬间触发（原版仅死亡继承触发，战争征服不走这里；额外加 is_ai = yes 双保险）
 rs_inheritance_guard = {
 	trigger = {
 		has_global_variable = rs_active
 		NOT = { has_global_variable = rs_initializing }
+		is_ai = yes
 		scope:title.tier >= tier_barony
 		scope:title.previous_holder ?= { has_character_flag = rs_herder }
 		NOT = { has_character_flag = rs_herder }

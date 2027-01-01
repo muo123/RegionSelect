@@ -78,9 +78,29 @@ total_kb = sum(os.path.getsize(p) for p in texts) / 1024
 check(total_kb < 400, f"文本总体积 {total_kb:.1f} KB 超过 400 KB 预算")
 
 # 3) 不再有逐郡静态清单与战争白和/回收守卫
-check(joined.count("change_title_holder") <= 45,
-      f"change_title_holder 数量 {joined.count('change_title_holder')} 过多（应为每大区 2 处模板）")
+check(joined.count("change_title_holder") == 3 * len(SLUGS),
+      f"change_title_holder 模板数量异常: {joined.count('change_title_holder')}")
 check("slim_give_to_right_herder" not in joined, "仍在调用旧的逐郡分配函数")
+check("rs_cull_pool_last" not in joined, "不应再保留会报错且有风险的池子角色批量 death 清理")
+check("rs_check_holders_ready" in joined and "rs_holders_ok" in joined, "缺少领主创建成功后才执行清理的安全闸")
+laws_t = read(os.path.join(ROOT, "common", "laws", "region_select_succession_laws.txt"))
+setup_t = read(os.path.join(ROOT, "common", "scripted_effects", "region_select_setup.txt"))
+check("index = 100" in laws_t, "自定义继承法 index 应为不与原版冲突的 100")
+for m in re.finditer(r"create_character\s*=\s*\{", setup_t):
+    seg = setup_t[m.start():m.start() + 500]
+    check("gender_female_chance" in seg, "create_character 缺少 gender_female_chance 参数")
+
+# 政体与继承法的完整界面本地化键（缺后缀键时游戏会显示原始键名）
+for loc_rel in ("localization/simp_chinese/region_select_l_simp_chinese.yml",
+                "localization/english/region_select_l_english.yml"):
+    lt_text = read(os.path.join(ROOT, loc_rel))
+    for need_key in (GOV_KEY, f"{GOV_KEY}_with_icon", f"{GOV_KEY}_adjective", f"{GOV_KEY}_realm",
+                     f"{GOV_KEY}_desc", f"{GOV_KEY}_vassals_label", f"{GOV_KEY}_filter_option",
+                     f"{GOV_KEY}_filter_option_desc", "rs_herder_succession_law",
+                     "rs_herder_succession_law_subname", "rs_herder_succession_law_effects"):
+        check(re.search(rf"(?m)^\s*{re.escape(need_key)}:", lt_text) is not None,
+              f"{loc_rel} 缺少本地化键: {need_key}")
+check("由一个" not in joined and "held by one regional holder" not in joined, "规则描述仍含冗余括号说明")
 check("slim_keep" not in joined and "slim_government" not in joined, "mod 中仍残留上游 slim 命名")
 check("on_war_started" not in joined and "end_war" not in joined, "不应再有开战强制白和（玩家需能攻打）")
 check(not re.search(r"(?m)^on_title_gain\s*=", joined), "不应再挂全图 on_title_gain 回收守卫")

@@ -106,12 +106,12 @@ rs_macro_e_hf_xiyu = {
 		AND = {
 			kingdom = title:k_khotan
 			NOT = { title:k_khotan.empire = title:e_turan }
-			current_date < 1137.1.1
+			game_start_date < 1137.1.1
 		}
 		AND = {
 			kingdom = title:k_dzungaria
 			NOT = { title:k_dzungaria.empire = title:e_tartaria }
-			current_date < 1170.6.1
+			game_start_date < 1170.6.1
 		}
 	}
 }
@@ -225,7 +225,7 @@ rs_province_kept = {
 	}
 }
 
-# 角色作用域：玩家本人、握有保留区郡的领主、位于保留区的无地者均保留
+# 角色作用域：玩家本人、握有保留区郡者、位于保留区者、玩家近亲/配偶/廷臣均保留
 rs_char_kept = {
 	OR = {
 		is_ai = no
@@ -234,9 +234,14 @@ rs_char_kept = {
 			NOT = { is_landless_type_title = yes }
 			rs_county_kept = yes
 		}
-		location ?= {
-			rs_province_kept = yes
+		trigger_if = {
+			limit = { exists = location }
+			location = { rs_province_kept = yes }
 		}
+		trigger_else = { always = no }
+		any_close_family_member = { is_ai = no }
+		any_spouse = { is_ai = no }
+		liege_or_court_owner ?= { is_ai = no }
 	}
 }
 
