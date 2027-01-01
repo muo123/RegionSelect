@@ -2,21 +2,31 @@
 
 ![封面](region_select/thumbnail.png)
 
-给《十字军之王 3》（Crusader Kings III）做的区域精简 mod，适配 `1.21.*`，当前版本 `1.7.0`。创意工坊 ID 是 `3846826579`。
+**版本**：1.7.0 ｜ **支持游戏**：《十字军之王 3》（Crusader Kings III）`1.21.*` ｜ **创意工坊 ID**：[`3846826579`](https://steamcommunity.com/sharedfiles/filedetails/?id=3846826579)
 
-想法很简单：开一局大图玩中原或者西欧时，世界另一边那些你几百年都不碰的地方，其实没必要跑那么多领主、封臣、廷臣和池子角色。这个 mod 让你在开局规则里勾出想玩的地方，没勾的大区每个只留 **1 个背景领主**把所有郡统一拿着；勾了的地方完全按原版来。哪天你想打过去了，照样可以宣战把地拿下来自己玩。
+「区域自选」是一个用来精简非游玩区域开销的 CK3 mod。你在开局规则里勾选想玩的区域，没勾选的大区会在开局时合并交给少数几个**惰性背景领主**统一持有，大幅减少地图其他部分的封臣、廷臣、池子角色和 AI 计算量；已经勾选的区域则完全保持原版体验。
 
-1.7.0 我把核心代码整个重写了一遍，不再沿用旧版 `slim_keep_*` 的规则键，改成了 `rs_keep_*`。所以如果你以前存过规则预设，这次得在规则页重新勾一下。
+> **English Summary**: *Region Select* lets you pick which parts of the map stay fully playable at game start. Each unselected macro-region is merged into a single large realm held by an inert background ruler (custom castle-based government, no nomadic/herd mechanics, no AI expansion). You can still conquer background lands by war and keep them. If no region rule is enabled, the world stays completely vanilla.
 
-## 装上怎么用
+## 特点
 
-仓库根目录的 `region_select/` 就是完整的成品 mod，不用自己编译。
+- **一个大区 1 个领主**：每个未勾选大区最多只生成 1 位背景领主（最多 17 位），政体为自定义的 `rs_herder_government`（封建机制外壳、城堡地产、无牧群计算、永生、不扩张、不入派系、不做决议）。
+- **勾选区零干预**：保留区域的领主、封臣、地产、文化与信仰均维持原版逻辑，不触发清理或政体转换。
+- **全不勾 = 原版**：18 条区域规则默认全部为「非游玩区域」（`_off`）。一条都不勾时模组完全不执行清理，世界与原版一致。
+- **自由征服**：玩家可以主动对区外宣战并保留打下的土地。没有强制白和或领土回收脚本，背景领主 AI 不会主动进攻或抢回土地。
+- **轻量运行**：运行期按法理帝国动态判定，不含静态郡名清单；所有脚本与本地化合计约 80 KB。开局按批次统一换手结算，后续仅保留极轻量的继承过滤和每年针对背景领主的少量维护。
+- **汉番友好**：支持汉番的西域法理疆域，且未安装汉番时也不会产生 `unknown title` 报错。
 
-1. 把整个仓库下载下来（GitHub 页面 **Code → Download ZIP**，解压就行），把里面的 `region_select` 文件夹复制到：
+## 安装方法
+
+仓库根目录的 `region_select/` 是完整的成品模组，不需要自行编译。
+
+1. 下载本仓库（GitHub 页面 **Code → Download ZIP**，解压；或 `git clone`）。
+2. 将 `region_select` 文件夹复制到本机的 Paradox `mod` 目录：
    ```text
-   你的文档\Paradox Interactive\Crusader Kings III\mod\
+   你的文档\Paradox Interactive\Crusader Kings III\mod\region_select
    ```
-2. 把根目录的 `region_select.mod` 也复制到同一个 `mod` 文件夹里，用记事本打开它，把最后一行 `path` 改成你电脑上的实际路径（斜杠用 `/`）：
+3. 将仓库根目录的 `region_select.mod` 也复制到该 `mod` 目录，用记事本打开它，把最后一行的 `path` 修改为你本机的实际路径（使用正斜杠 `/`）：
    ```text
    version="1.7.0"
    tags={
@@ -27,28 +37,24 @@
    supported_version="1.21.*"
    path="C:/Users/你的用户名/Documents/Paradox Interactive/Crusader Kings III/mod/region_select"
    ```
-3. 重启 Paradox 启动器，在播放集里勾上「区域自选」（版本号要是 `1.7.0`）。
+4. 重启 Paradox 启动器，在播放集中启用「区域自选」（确认版本号为 `1.7.0`）。
 
-## 开局前一定要注意的几件事
+## 使用须知
 
-- **规则默认全是“非游玩区域”，一条不勾 = 纯原版。** 这是我有意这么定的：怕有人忘了改规则直接开局，结果全世界都被清了。所以想精简的话，进新游戏后在规则设置里把你要玩的大区改成「游玩区域」，它才会生效。全部保持默认的话，这个 mod 什么都不会动。
-- **请开新档玩。** 旧存档里已经有别的政体和角色状态了，开局那套整理不会重跑，硬读旧档容易出奇怪的结果。
-- **别和旧版或上游同时开。** 包括：工坊 `3846826579` 上还没更新到 1.7.0 的旧版「区域自选」、以及上游「自由选择游玩区域 (slimregions)」（`3822903624`）。虽然新版的规则键改成 `rs_keep_*` 了，但它们开局都会去改地盘和政体，两个一起跑地图会被撕碎。等工坊版更新到 1.7.0 以后，本地这份和工坊版二选一启用就行。
+1. **记得勾选要玩的区域**：18 条规则默认全是「非游玩区域」。进入新游戏后，在规则设置的 `game_modes` 分组里把想玩的大区设为「游玩区域」才会精简；一条都不改则保持纯原版。
+2. **请开新存档**：本 mod 只在开局执行一次区域整理，不适用于直接加载旧存档。
+3. **请勿同时启用以下冲突模组**：
+   - 创意工坊 `3846826579` 的旧版「区域自选」（尚未更新到 1.7.0 的 1.6.x 版本）。本地版与更新后的工坊版请二选一启用。
+   - 上游「自由选择游玩区域 (slimregions)」（工坊 ID `3822903624`）。
+   虽然 1.7.0 的规则键（`rs_keep_*`）已与旧版区分，但这些模组都会改写开局领地和政体，同时启用会导致地图归属错乱。
 
-## 规则是怎么跑的
+## 区域规则列表
 
-- **勾选的区**：原封不动，原版领主、封臣、地产、文化信仰都不碰。
-- **没勾的区**：每个大区造 1 个叫 `rs_herder_government` 的自定义政体领主，给他统一持有该大区的所有郡（带男爵领一起转），其他有地产的省份都改成城堡。这个政体走的是封建机制外壳，但不吃牧群那套运算，上限拉到一万格领地，不招兵买马、不修建筑、不娶妻生子、永生、不做决议也不入派系，AI 也不会主动宣战。
-- **以后想扩张**：没有白和拦截，也没有“打下来又给你收回去”的脚本。你正常宣战打赢就是你的。区外流浪者和池子角色靠改过的池子上限判定压着，不会一直刷出来。
-- **性能开销**：开局只整理一次（按批次走原版 `title_and_vassal_change` 一次结算一大片，不是一郡一结算）。之后游戏里只挂了三个很轻的检查：开局入口（跑一次就不跑了）、继承时过滤（只有前任是背景领主才处理）、每年对不超过 17 个 `global_var` 直达领主的一次小清理。脚本加本地化加起来 80 KB 出头，没有旧版那种几 MB 的静态郡表。
+规则键均为 `rs_keep_<区域>`，在规则界面显示的中文名称如下，选项为「游玩区域」（`_on`）或「非游玩区域」（`_off`）：
 
-## 18 个区域规则
-
-规则在游戏规则页的 `game_modes` 分类下，按下面顺序排，每条都有 `_off`（非游玩区域，默认）和 `_on`（游玩区域）两档：
-
-| 序号 | 区域 | 规则键（后面接 `_on` 或 `_off`） | 包含的法理帝国 |
+| 序号 | 规则名称 | 规则键 | 涵盖的法理帝国 |
 |---|---|---|---|
-| 01 | 西欧 | `rs_keep_west_europe` | 不列颠尼亚、法兰克、神圣罗马（也兼容日耳曼）、以西巴尼亚 |
+| 01 | 西欧 | `rs_keep_west_europe` | 不列颠尼亚、法兰克、神圣罗马（兼容日耳曼）、以西巴尼亚 |
 | 02 | 北欧 | `rs_keep_north_europe` | 斯堪的纳维亚 |
 | 03 | 东欧 | `rs_keep_east_europe` | 喀尔巴阡、俄罗斯、波罗的、西斯拉维亚、可萨利亚、伏尔加-乌拉尔 |
 | 04 | 南欧 | `rs_keep_south_europe` | 拜占庭、意大利亚 |
@@ -57,59 +63,47 @@
 | 07 | 东非 | `rs_keep_east_africa` | 阿比西尼亚、阿扎尼亚 |
 | 08 | 中亚 | `rs_keep_central_asia` | 图兰、鞑靼、喀喇契丹 |
 | 09 | 西亚 | `rs_keep_west_asia` | 阿拉伯、波斯 |
-| 10 | 北亚 | `rs_keep_north_asia` | 西伯利亚、蒙古（也兼容吉尔吉斯汗国） |
+| 10 | 北亚 | `rs_keep_north_asia` | 西伯利亚、蒙古（兼容吉尔吉斯汗国） |
 | 11 | 南亚 | `rs_keep_south_asia` | 孟加拉、德干、拉贾斯坦 |
 | 12 | 东北亚 | `rs_keep_northeast_asia` | 高丽、安东、阿穆尔 |
 | 13 | 天朝 | `rs_keep_tianchao` | 中原、荆扬、梁益、岭南、雍凉 |
-| 14 | 西域 | `rs_keep_e_hf_xiyu` | 汉番的西域帝国（随年份变化；没装汉番时为空） |
+| 14 | 西域 | `rs_keep_e_hf_xiyu` | 汉番西域法理帝国（随年份变化，未装汉番时为空） |
 | 15 | 吐蕃 | `rs_keep_tibet` | 吐蕃 |
 | 16 | 日本 | `rs_keep_japan` | 日本 |
 | 17 | 中南半岛 | `rs_keep_indochina` | 真腊、素万那普 |
 | 18 | 马来群岛 | `rs_keep_malay_archipelago` | 努山达拉、室利佛逝 |
 
-第 14 项「西域」单独说明一下：它的判定借用了原版王国 `k_khotan` 和 `k_dzungaria` 在不同年份归属哪个法理帝国来反推，代码里不直接写 `e_hf_xiyu` 这个头衔名。所以装了汉番（`2590649416`）就能精确对上西域疆域，不装汉番也不会刷 `unknown title` 报错，只是这一块自动算 0 个郡。另外西域在 1137 年、1170 年会陆续被喀喇契丹转走，越晚开局它剩下的郡越少，这是按历史法理正常变化来的。
+### 关于「西域」的判定
 
-## 我自己怎么维护这个仓库
+第 14 项西域不直接引用汉番新增的头衔 `e_hf_xiyu`，而是通过原版王国 `k_khotan`、`k_dzungaria` 在不同年份对应的法理帝国关系加日期条件来判定：
 
-仓库里直接放的就是唯一一份 mod，不搞“源码目录 + 构建输出目录”两套：
+- **未安装汉番**：这两个王国在原版中始终归属于图兰 / 鞑靼，因此西域判定恒为 0 郡，也不会报未知头衔错误。
+- **安装了汉番**（工坊 ID `2590649416`）：判定与西域法理疆域精确一致。由于西域在 1137 年和 1170 年前后随法理变更逐步并入喀喇契丹，较晚年份开局时西域剩余郡数会减少，这是正常的历史法理变化。
 
-```text
-CrusaderKingMod/
-├── region_select.mod       # 给启动器看的索引文件
-├── region_select/          # 完整 mod 本体（直接改这里也行）
-├── tools/                  # 想批量重新生成脚本时用的 Python 工具
-├── README.md
-└── .gitignore
-```
+## 技术结构简述
 
-平时改文字、改参数，直接改 `region_select/` 里的文件就可以。如果你想用生成器把整套脚本重新刷一遍，跑：
+模组文件位于 `region_select/`：
+
+- `common/game_rules/region_select_regions.txt`：18 条开局规则定义。
+- `common/governments/region_select_governments.txt`：自定义背景领主政体 `rs_herder_government` 及配套继承法。
+- `common/scripted_triggers/`：区域归属判定（`rs_macro_*`、`rs_county_kept`）、角色保留判定与原版池子上限触发器的轻量覆盖。
+- `common/scripted_effects/` 与 `common/on_action/`：开局一次性背景板化流程、继承守卫和年度维护，挂载在 `on_game_start_after_lobby`、`on_title_gain_inheritance`、`yearly_global_pulse` 上。
+- `common/scripted_rules/` 与 `common/defines/`：由工具从当前原版提取后注入守卫的 4 个小块（派系免疫、禁止分封、禁止劫掠、政体注册），避免大块覆盖原版文件造成版本兼容问题。
+
+## 开发与重新构建
+
+仓库中的 `tools/` 提供 Python 构建与校验工具，构建结果**直接生成在仓库内的 `region_select/` 目录**，不会修改 Paradox 目录或 `region_select.mod`。
 
 ```powershell
-python tools/build_mod.py
-python tools/verify.py
+python tools/build_mod.py     # 生成 mod 脚本与本地化（保留现有 thumbnail.png）
+python tools/verify.py        # 校验规则、本地化、作用域与头衔引用等
 ```
 
-要注意两件事：
-1. `build_mod.py` 只会动仓库里的 `region_select/`，不会碰 Paradox 目录，也不会去改旁边的 `region_select.mod`。封面 `thumbnail.png` 它会保留。万一你改过 `build_mod.py` 里的 `VERSION`，记得手动把 `region_select.mod` 里的 `version=` 也改一致。
-2. 它是按模板重新生成 `region_select/` 里的 txt/yml 的——如果你直接手改了里面的脚本，重跑生成器前先把你的改动同步进 `build_mod.py`，不然会被覆盖回去。
+- **版本号同步**：`build_mod.py` 顶部的 `VERSION` 与根目录 `region_select.mod` 中的 `version` 需保持一致；默认生成的 `descriptor.mod` 不带 `remote_file_id`。
+- **上传创意工坊**：运行 `python tools/build_mod.py --workshop` 会在 `descriptor.mod` 中写入 `remote_file_id="3846826579"`，供启动器上传使用；上传完成后需再运行一次不带参数的 `python tools/build_mod.py` 恢复。
+- **路径配置**：构建器默认从 `D:/Steam/steamapps/common/Crusader Kings III/game` 读取原版数据，可通过环境变量 `CK3_GAME_DIR` 指定其他安装位置的 `game` 目录。
+- **依赖说明**：构建与校验仅依赖 Python 3.10+ 标准库；`make_map_cover.py`（封面生成）额外需要 `numpy` 与 `Pillow`；`parse_dejure.py` 仅用于离线更新 `tools/dejure.json`（仓库已附带，日常无需运行）。若系统 `python` 命令被商店占位符占用，请改用 `py -3` 或 Python 完整路径。
 
-我本机测试的做法很简单：在 `文档\Paradox Interactive\Crusader Kings III\mod\` 里放一份同样的 `region_select.mod`，再建一个指向仓库 `region_select` 的目录联接（Junction）。这样从 Paradox 的 `mod` 文件夹点进去也能看到并编辑 mod 文件，但磁盘上始终只有仓库里这一份实体文件。两边都不写 `remote_file_id`，启动器就不会把它当成工坊订阅项合并掉。
+## 致谢
 
-### 传 GitHub 和传工坊
-
-- **传 GitHub**：`region_select/` 和 `region_select.mod` 本来就在仓库里，跑完上面的生成和校验后直接 `git add .` / `commit` / `push` 就行。仓库里 `region_select.mod` 的 `path` 留的是我本机路径，GitHub 玩家按前面“装上怎么用”自己改一下即可。
-- **传创意工坊**（更新 `3846826579`）：先跑 `python tools/build_mod.py --workshop`，它会临时给 `descriptor.mod` 加上 `remote_file_id="3846826579"`，然后去启动器上传。传完一定记得再跑一次不带参数的 `python tools/build_mod.py`，把 `remote_file_id` 去掉。
-
-### `tools/` 里都是干嘛的
-
-- `build_mod.py` / `gen_overrides.py`：生成全部脚本和本地化。其中 4 处覆盖原版的小块（派系免疫、禁止分封、禁止劫掠、注册政体名）是每次构建从本机原版文件里现读出来再插入守卫的，避免游戏更新后整块覆盖旧代码出问题。
-- `verify.py` / `lint.py`：检查规则、本地化键、括号配平，以及有没有残留 `slim` 命名、不存在的头衔引用等。
-- `make_map_cover.py`：封面生成器，用游戏本体的地图数据画色块图。只有它会用到第三方库（`numpy`、`Pillow`），其他生成和校验脚本只用 Python 3.10+ 标准库。
-- `parse_dejure.py` / `dejure.json`：`dejure.json` 只用来给每个大区挑一个出生样本郡；仓库里已经带了现成的，不用重跑 `parse_dejure.py`。
-
-默认读的原版游戏路径是 `D:/Steam/steamapps/common/Crusader Kings III/game`。换电脑的话设一下环境变量 `CK3_GAME_DIR` 指向你的 `game` 文件夹就行。如果 Windows 上敲 `python` 弹出商店占位提示，换成 `py -3` 或者 Python 的完整路径。
-
-## 一些已知说明与致谢
-
-- 这个版本做了完整的脚本静态校验（规则、本地化、作用域、原版覆盖块同步、花括号配平），实机跑档建议自己开新档先试两种场景：① 全不勾确认完全原版；② 只勾一个区（比如天朝）确认外面合并成不超过 17 个领主、能打下来并保留。
-- 玩法最早来自工坊的 [slimregions（自由选择游玩区域）](https://steamcommunity.com/sharedfiles/filedetails/?id=3822903624)，我之前在工坊发过一版按大区拆规则的适配版。1.7.0 这版保留了它的思路，但执行代码是自己重写的，命名也全部独立成了 `rs_`。
+玩法思路源自创意工坊模组 [自由选择游玩区域 (slimregions)](https://steamcommunity.com/sharedfiles/filedetails/?id=3822903624)（ID `3822903624`）。1.7.0 版本在保留其区域精简思路的基础上，对执行架构与脚本进行了完全重写，并使用独立的 `rs_` 命名空间。
