@@ -1,0 +1,76 @@
+[h1]Region Select (区域自选) 1.7.0[/h1]
+
+Want to play in just one corner of the map without thousands of irrelevant rulers, courtiers, and pool characters slowing down AI calculations everywhere else? [b]Region Select[/b] merges every region you do not want to play in into a handful of inert background realms, while leaving the regions you do play in [b]100% vanilla[/b].
+
+[list]
+[*][b]Supported game version[/b]: Crusader Kings III [b]1.21.*[/b]
+[*][b]Lightweight footprint[/b]: All scripts and localizations total roughly 110 KB. No runtime static county lists, and only minimal yearly upkeep.
+[/list]
+
+[h2]Key Features[/h2]
+[list]
+[*][b]One background ruler per unselected region[/b]: Each region set to "Non-playable region" is unified under a single background lord (up to 17 at most). Background lords use the custom "Regional Lordship" government: castle holdings, immortality, and a custom succession law that keeps the region intact. They never expand on their own, join factions, raid, or make decisions.
+[*][b]Zero interference in playable regions[/b]: Rulers, vassal hierarchies, holdings, culture, and faith inside your selected regions behave exactly as in vanilla. No county transfers, no holding conversions, and no government changes. Noble families (such as Japanese noble family titles) and their succession structures are preserved, and members of noble houses anchored in playable regions are protected even if currently abroad.
+[*][b]Conquer freely and keep what you take[/b]: You can declare war on any background lord and keep every title you win. There is [b]no forced white peace and no territory reclamation[/b]. The succession guard only triggers on inheritance from a background ruler — land you conquer by war is never taken back or turned into background land.
+[*][b]Cuts character and pool load[/b]: Non-playable land is consolidated in one pass at game start, empty shell titles and excess non-playable characters are cleaned up, and non-playable provinces stop spawning new pool characters. Yearly upkeep only touches up to 17 background lords and never scans the whole map.
+[*][b]Built-in safety gates and player protection[/b]: Territory cleanup only runs after every required background lord has been successfully created, preventing half-finished cleanups. Your own character, titles you personally hold, your personally held baronies, your close family and spouses, and your household members are protected.
+[*][b]Pure vanilla if nothing is selected[/b]: All 18 rules default to "Non-playable region". If you leave [b]all 18 rules[/b] on that default and do not set any rule to "Playable region", the mod does nothing and the world stays completely vanilla.
+[/list]
+
+[h2]How to Use (Important!)[/h2]
+1. Enable only [b]Region Select[/b] (区域自选) in the Paradox Launcher (make sure the version is [b]1.7.0[/b]) and proceed to the [b]New Game[/b] setup screen.
+2. Open [b]Game Rules[/b] and find the 18 rules named [b]01 Western Europe[/b] through [b]18 Malay Archipelago[/b]. Each rule has two options: "Playable region" or "Non-playable region" (default is "Non-playable region").
+3. [b]Set every region you want to keep fully playable to "Playable region".[/b] For example, to play only in China Proper: set "13 China Proper" to "Playable region" and leave the other 17 on "Non-playable region". All unselected regions will be handed to their respective background lords.
+4. [b]At least one rule must be set to "Playable region"[/b] for the mod to activate. If all 18 remain on "Non-playable region", your game will be pure vanilla.
+5. [b]Start a new save[/b]: Regional consolidation runs once when starting a new campaign. Loading a pre-existing save will not apply it.
+
+[h2]The 18 Regions[/h2]
+[list]
+[*][b]01 Western Europe[/b]: Britannia, Francia, Holy Roman Empire, Hispania, Germany
+[*][b]02 Northern Europe[/b]: Scandinavia
+[*][b]03 Eastern Europe[/b]: Carpathia, Russia, Baltic Empire, West Slavia, Caspian-Pontic Steppe, Volga-Ural
+[*][b]04 Southern Europe[/b]: Byzantium, Italia
+[*][b]05 West Africa[/b]: Guinea, Kanem-Bornu, Mali
+[*][b]06 North Africa[/b]: Maghreb
+[*][b]07 East Africa[/b]: Abyssinia, Azania
+[*][b]08 Central Asia[/b]: Turan, Tartaria, Kara Khitai
+[*][b]09 West Asia[/b]: Arabia, Persia
+[*][b]10 North Asia[/b]: Siberia, Mongolia
+[*][b]11 South Asia[/b]: Bengal, Deccan, Rajasthan
+[*][b]12 Northeast Asia[/b]: Goryeo, Andong, Amur
+[*][b]13 China Proper[/b]: Zhongyuan, Jingyang, Liangyi, Lingnan, Yongliang
+[*][b]14 Xiyu[/b]: Xiyu (see details below)
+[*][b]15 Tibet[/b]: Tibet
+[*][b]16 Japan[/b]: Japan
+[*][b]17 Indochina[/b]: Kambuja, Suvarnabhumi
+[*][b]18 Malay Archipelago[/b]: Nusantara, Srivijaya
+[/list]
+
+[h2]Notes on "14 Xiyu" and Mod Integration[/h2]
+[list]
+[*][b]With HanFan (汉番浮沉, Workshop ID 2590649416) installed[/b]: The Xiyu region matches HanFan's Xiyu de jure territory precisely. Its scope is locked to the [b]game start date[/b] (using the 1137 and 1170 historical de jure shift milestones) and will never drift mid-campaign. Starting at a later bookmark gives Xiyu fewer counties naturally due to historical borders.
+[*][b]Without HanFan installed[/b]: Xiyu evaluates to 0 counties and will never trigger unknown-title errors. Setting "14 Xiyu" to "Playable region" in that case keeps nothing extra — its counties remain governed by whichever other macro-region rules cover their de jure kingdoms.
+[/list]
+
+[h2]Compatibility and Conflicts (Please Read)[/h2]
+[list]
+[*][b]Do NOT enable together with the upstream mod "slimregions" (Workshop ID 3822903624).[/b] The two are mutually exclusive: slimregions' file overrides will override this mod's guards and rules, leading to broken or chaotic map ownership. Upstream link: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822903624]slimregions[/url]
+[*][b]Enable only one copy of Region Select[/b]: If you subscribe to an older Workshop version of 区域自选 and also have a manual local copy installed, enable [b]only one[/b] (version 1.7.0). Do not run multiple versions of this mod simultaneously.
+[*][b]Avoid combining with other map-merging / region-simplifying mods[/b] that also consolidate global landholders at game start. Standard gameplay, flavor, and UI mods generally coexist fine; if running alongside other heavy game-start overhaul mods, test a new campaign first.
+[/list]
+
+[h2]FAQ[/h2]
+[b]Q: Why is there still small-scale land or a few titles left outside playable regions?[/b]
+A: Titles you hold personally, your baronies, and anything inside playable regions are intentionally never forcibly merged. A few special landless or event titles outside landed county consolidation do not affect the overall background board design.
+
+[b]Q: Should I worry about messages in error.log?[/b]
+A: This mod's own scripts do not produce continuous errors. During the one-time game-start consolidation, vanilla's own administrative, noble-family, and succession callbacks may log a small number of transient messages while non-playable titles are reassigned. These stop as soon as game start finishes and do not affect normal gameplay in your playable regions.
+
+[b]Q: Why does a region's border differ slightly from what I expected?[/b]
+A: Regions are determined dynamically by de jure empire or kingdom membership rather than hardcoded county lists. Counties straddling de jure borders follow the de jure kingdom/empire they belong to.
+
+[h2]Feedback and Credits[/h2]
+[list]
+[*]Please leave feedback in the Steam Workshop comments (please include your start date, selected regions, and whether HanFan is installed).
+[*]Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822903624]slimregions[/url]. Version 1.7.0 is a complete rewrite of the architecture and scripting under an independent rs_ namespace.
+[/list]
