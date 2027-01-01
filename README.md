@@ -6,7 +6,7 @@
 
 「区域自选」是一个用来精简非游玩区域开销的 CK3 mod。你在开局规则里勾选想玩的区域，没勾选的大区会在开局时合并交给少数几个**惰性背景领主**统一持有，大幅减少地图其他部分的封臣、廷臣、池子角色和 AI 计算量；已经勾选的区域则完全保持原版体验。
 
-> **English Summary**: *Region Select* lets you pick which parts of the map stay fully playable at game start. Each unselected macro-region is merged into a single large realm held by an inert background ruler (custom castle-based government, no nomadic/herd mechanics, no AI expansion). You can still conquer background lands by war and keep them. If no region rule is enabled, the world stays completely vanilla.
+> **English Summary**: *Region Select* lets you pick which parts of the map stay fully playable at game start. Every macro-region left unselected is merged into a single large realm held by an inert background ruler (custom castle-based `Regional Lordship` government: immortal, non-expanding, no factions, no raids, no decisions). You can conquer background land by war and keep it — there is no forced white peace and no territory reclamation. If none of the 18 region rules is set to `Playable region`, the mod does nothing and the world stays completely vanilla. Built for CK3 `1.21.*` (about 110 KB of script and localization, no static runtime county lists).
 
 ## 特点
 
@@ -14,6 +14,8 @@
 - **勾选区零干预**：保留区域的领主、封臣、地产、文化与信仰均维持原版逻辑，不触发清理或政体转换。
 - **全不勾 = 原版**：18 条区域规则默认全部为「非游玩区域」（`_off`）。一条都不勾时模组完全不执行清理，世界与原版一致。
 - **自由征服**：玩家可以主动对区外宣战并保留打下的土地。没有强制白和或领土回收脚本，背景领主 AI 不会主动进攻或抢回土地。
+- **安全闸与玩家保护**：全部应创建的背景领主成功生成后才开始整理领地（否则保持原样不动）。玩家本人、玩家直接持有的土地与男爵领、玩家的近亲与配偶、玩家直辖宫廷成员均受保护，不会被区外清理误伤。
+- **贵族世家友好**：保留区域内的世家头衔（如日本 `c_nf_*` 贵族家族头衔）及其继承结构不被触碰；家主位于保留区的世家旁支成员即便在区外求学或做客，也会被豁免清人以免世家断嗣。
 - **轻量运行**：运行期按法理帝国动态判定，不含静态郡名清单；所有脚本与本地化合计约 110 KB（早期版本约 7 MB）。开局按批次统一换手结算，后续仅保留极轻量的继承过滤和每年针对背景领主的少量维护。
 - **汉番友好**：支持汉番的西域法理疆域，且未安装汉番时也不会产生 `unknown title` 报错。
 
@@ -41,7 +43,7 @@
 
 ## 使用须知
 
-1. **记得勾选要玩的区域**：18 条规则默认全是「非游玩区域」。进入新游戏后，在规则设置的 `game_modes` 分组里把想玩的大区设为「游玩区域」才会精简；一条都不改则保持纯原版。
+1. **记得勾选要玩的区域**：18 条规则默认全是「非游玩区域」。进入新游戏准备界面后，在「游戏规则」（Game Rules，`game_modes` 分组）里把想玩的大区设为「游玩区域」才会精简；**必须至少设一条「游玩区域」**，18 条全部保持默认（全是「非游玩区域」）时本局为纯原版世界。
 2. **请开新存档**：本 mod 只在开局执行一次区域整理，不适用于直接加载旧存档。
 3. **请勿同时启用以下冲突模组**：
    - 创意工坊 `3846826579` 的旧版「区域自选」（尚未更新到 1.7.0 的 1.6.x 版本）。本地版与更新后的工坊版请二选一启用。
@@ -87,7 +89,7 @@
 - `common/game_rules/region_select_regions.txt`：18 条开局规则定义。
 - `common/governments/region_select_governments.txt`：自定义背景领主政体 `rs_herder_government` 及配套继承法。
 - `common/scripted_triggers/`：区域归属判定（`rs_macro_*`、`rs_county_kept`）、角色保留判定与原版池子上限触发器的轻量覆盖。
-- `common/scripted_effects/` 与 `common/on_action/`：开局一次性背景板化流程、继承守卫和年度维护，挂载在 `on_game_start_after_lobby`、`on_title_gain_inheritance`、`yearly_global_pulse` 上。
+- `common/scripted_effects/` 与 `common/on_action/`：领主创建安全闸、开局一次性背景板化流程、继承守卫和年度维护，仅挂载 `on_game_start_after_lobby`、`on_title_gain_inheritance`、`yearly_global_pulse` 三个 on_actions 列表（跨文件合并，不覆盖原版 effect）。
 - `common/scripted_rules/` 与 `common/defines/`：由工具从当前原版提取后注入守卫的 4 个小块（派系免疫、禁止分封、禁止劫掠、政体注册），避免大块覆盖原版文件造成版本兼容问题。
 
 ## 开发与重新构建
@@ -95,14 +97,15 @@
 仓库中的 `tools/` 提供 Python 构建与校验工具，构建结果**直接生成在仓库内的 `region_select/` 目录**，不会修改 Paradox 目录或 `region_select.mod`。
 
 ```powershell
-python tools/build_mod.py     # 生成 mod 脚本与本地化（保留现有 thumbnail.png）
-python tools/verify.py        # 校验规则、本地化、作用域与头衔引用等
+python tools/build_mod.py     # 一键自包含构建全部脚本/本地化与守卫覆盖（自动调用 gen_overrides、保留现有封面、自检头衔引用）
+python tools/verify.py        # 校验规则、本地化、作用域与关键安全回归项
+python tools/lint.py          # 花括号配对静态检查（默认直接检查 build_mod 输出目录）
 ```
 
 - **版本号同步**：`build_mod.py` 顶部的 `VERSION` 与根目录 `region_select.mod` 中的 `version` 需保持一致；默认生成的 `descriptor.mod` 不带 `remote_file_id`。
-- **上传创意工坊**：运行 `python tools/build_mod.py --workshop` 会在 `descriptor.mod` 中写入 `remote_file_id="3846826579"`，供启动器上传使用；上传完成后需再运行一次不带参数的 `python tools/build_mod.py` 恢复。
+- **上传创意工坊**：运行 `python tools/build_mod.py --workshop` 会在 `region_select/descriptor.mod` 中写入 `remote_file_id="3846826579"`，供启动器上传使用；上传完成后若需恢复干净发布形态，运行一次不带参数的 `python tools/build_mod.py` 即可去掉 `remote_file_id`。请勿把带 `remote_file_id` 的 `descriptor.mod` 提交进公开仓库。
 - **路径配置**：构建器默认从 `D:/Steam/steamapps/common/Crusader Kings III/game` 读取原版数据，可通过环境变量 `CK3_GAME_DIR` 指定其他安装位置的 `game` 目录。
-- **依赖说明**：构建与校验仅依赖 Python 3.10+ 标准库；`make_map_cover.py`（封面生成）额外需要 `numpy` 与 `Pillow`；`parse_dejure.py` 仅用于离线更新 `tools/dejure.json`（仓库已附带，日常无需运行）。若系统 `python` 命令被商店占位符占用，请改用 `py -3` 或 Python 完整路径。
+- **工具与依赖说明**：`build_mod.py`（主构建入口）、`gen_overrides.py`（由主构建自动调用的原版守卫提取模块，无需单独运行）、`verify.py`、`lint.py` 仅依赖 Python 3.10+ 标准库；`make_map_cover.py`（封面生成）额外需要 `numpy` 与 `Pillow`；`parse_dejure.py` 仅用于离线更新 `tools/dejure.json`（仓库已附带，日常无需运行）。若系统 `python` 命令被商店占位符占用，请改用 `py -3` 或 Python 完整路径。
 
 ## 致谢
 
