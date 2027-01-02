@@ -88,6 +88,12 @@ check("house_head" in tr_t and "is_noble_family_title = yes" in tr_t, "rs_char_k
 laws_t = read(os.path.join(ROOT, "common", "laws", "region_select_succession_laws.txt"))
 setup_t = read(os.path.join(ROOT, "common", "scripted_effects", "region_select_setup.txt"))
 check("index = 100" in laws_t, "自定义继承法 index 应为不与原版冲突的 100")
+gov_t = read(os.path.join(ROOT, "common", "governments", "region_select_governments.txt"))
+check("levy_size = -1" in gov_t and "levy_reinforcement_rate = -1" in gov_t, "背景领主政体应禁用征召兵（levy_size = -1）")
+war_ov_t = read(os.path.join(ROOT, "common", "scripted_triggers", "region_select_vanilla_overrides.txt"))
+aicc_b = _block_of(war_ov_t, "ai_aggressive_cb_constraints")
+check("scope:attacker = { is_ai = no }" in aicc_b and "has_character_flag = rs_herder" in aicc_b,
+      "缺少 ai_aggressive_cb_constraints 防 AI 宣战守卫（仅拦 AI，不拦玩家）")
 for m in re.finditer(r"create_character\s*=\s*\{", setup_t):
     seg = setup_t[m.start():m.start() + 500]
     check("gender_female_chance" in seg, "create_character 缺少 gender_female_chance 参数")
@@ -145,7 +151,7 @@ for name in ("rs_game_start", "rs_inheritance_guard", "rs_yearly_upkeep"):
 # 6) scope: 与 global_var: 引用都有定义来源
 saved = set(re.findall(r"save_(?:temporary_)?scope_as\s*=\s*([A-Za-z0-9_]+)", joined))
 refs = set(re.findall(r"scope:([A-Za-z0-9_]+)", joined))
-ENGINE_SCOPES = {"liege", "landed_title", "title"}
+ENGINE_SCOPES = {"liege", "landed_title", "title", "attacker", "defender", "target"}
 check(not (refs - saved - ENGINE_SCOPES), f"有未 save 的 scope 引用: {sorted(refs - saved - ENGINE_SCOPES)}")
 gset = set(re.findall(r"set_global_variable\s*=\s*\{\s*name\s*=\s*(rs_herder_[A-Za-z0-9_]+)\s+value\s*=", joined))
 gref = set(re.findall(r"global_var:(rs_herder_[A-Za-z0-9_]+)", joined))
@@ -175,6 +181,7 @@ def _subseq(sub, seq):
 
 OVERRIDES = [
     ("scripted_triggers/region_select_vanilla_overrides.txt", "immune_to_factions_trigger", "scripted_triggers/00_faction_triggers.txt"),
+    ("scripted_triggers/region_select_vanilla_overrides.txt", "ai_aggressive_cb_constraints", "scripted_triggers/00_war_and_peace_triggers.txt"),
     ("scripted_rules/region_select_rules.txt", "allowed_to_be_granted_titles_by", "scripted_rules/01_grant_title_rules.txt"),
     ("scripted_rules/region_select_rules.txt", "can_raid", "scripted_rules/00_rules.txt"),
     ("defines/region_select_defines.txt", "NGovernment", "defines/00_defines.txt"),

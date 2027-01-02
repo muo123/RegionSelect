@@ -368,6 +368,8 @@ def build_government():
 \t\tknight_limit = -100
 \t\taccolades = -100
 \t\tmen_at_arms_limit = -100
+\t\tlevy_size = -1
+\t\tlevy_reinforcement_rate = -1
 \t\tdomain_limit = 10000
 \t\tpopular_opinion_add = 100
 \t\tmonthly_income_mult = -1

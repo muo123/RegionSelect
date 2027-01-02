@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """少量原版块的实时生成器（防版本腐化）。
 
-重写后只保留 4 个必要的原版块覆盖，其余（派系三大文件、谋杀阴谋、大圣战、
+重写后只保留 5 个必要的原版块覆盖，其余（派系三大文件、谋杀阴谋、大圣战、
 头衔撤销、接待客人、旅行门控、牧地定义等）一律不再整块覆盖原版：
 
 - immune_to_factions_trigger          -> 惰性领主免疫成为派系目标
+- ai_aggressive_cb_constraints        -> AI 激进扩张类 CB 不能以惰性领主为目标（玩家不受限）
 - allowed_to_be_granted_titles_by      -> 惰性领主不能分封头衔
 - can_raid                             -> 惰性领主不能劫掠
 - NGovernment.GOVERNMENT_TYPES         -> 注册自定义政体名
@@ -61,15 +62,27 @@ def insert_after_open(block, lines):
 
 
 def apply(common_dir):
-    # 1) 派系目标免疫（仅 ~12 行）
+    # 1) 派系目标免疫 + AI 扩张类宣战禁令
     b1 = vanilla_block("scripted_triggers/00_faction_triggers.txt", "immune_to_factions_trigger")
     b1 = insert_after_open(b1, ["# RS: 惰性领主不能成为派系目标", f"NOT = {{ has_character_flag = {CHAR_FLAG} }}"])
+
+    # ai_aggressive_cb_constraints 被 8 个主流扩张 CB（征服/法理/入侵/圣战/行政/天朝/商人等）
+    # 共 20 处 valid_to_start 调用，且作用域明确提供 scope:attacker 与 scope:defender。
+    # 玩家攻击时首分支直接为真，后续原版 trigger_if（limit attacker.is_ai=yes）跳过，完全放行。
+    b2 = vanilla_block("scripted_triggers/00_war_and_peace_triggers.txt", "ai_aggressive_cb_constraints")
+    b2 = insert_after_open(b2, [
+        "# RS: 禁止 AI 对背景领主发起激进扩张类战争；玩家攻击或非背景目标走原版逻辑",
+        "OR = {",
+        "\tscope:attacker = { is_ai = no }",
+        f"\tscope:defender ?= {{ NOT = {{ has_character_flag = {CHAR_FLAG} }} }}",
+        "}",
+    ])
     write(
         os.path.join(common_dir, "scripted_triggers", "region_select_vanilla_overrides.txt"),
-        "# 由 gen_overrides.py 从当前原版生成；其余派系守卫靠原版内建机制：\n"
+        "# 由 gen_overrides.py 从当前原版生成；派系守卫另靠原版内建机制：\n"
         "# - 惰性领主只持伯爵领，原生 common_character_validity_trigger 的\n"
         "#   highest_held_title_tier > tier_barony 已阻止其加入/创建角色派系；\n"
-        "# - 角色模板另附原版内建标记 joining_faction_block。\n\n" + b1 + "\n",
+        "# - 角色模板另附原版内建标记 joining_faction_block。\n\n" + b1 + "\n\n" + b2 + "\n",
     )
 
     # 2) 分封禁令 & 劫掠禁令（脚本规则只能整块覆盖，故实时读原版）
