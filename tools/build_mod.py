@@ -26,7 +26,7 @@ CK3_GAME_DIR = os.environ.get("CK3_GAME_DIR", r"D:/Steam/steamapps/common/Crusad
 MOD_ID = "region_select"
 MOD_NAME = "区域自选"
 WORKSHOP_ID = "3846826579"
-VERSION = "1.7.0"
+VERSION = "1.7.1"
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 # 全机唯一一份实体 mod 目录：直接在仓库根 region_select/ 下完成全部内容生成。

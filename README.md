@@ -2,7 +2,7 @@
 
 ![封面](region_select/thumbnail.png)
 
-**版本**：1.7.0 ｜ **支持游戏**：《十字军之王 3》（Crusader Kings III）`1.21.*` ｜ **创意工坊 ID**：[`3846826579`](https://steamcommunity.com/sharedfiles/filedetails/?id=3846826579)
+**版本**：1.7.1 ｜ **支持游戏**：《十字军之王 3》（Crusader Kings III）`1.21.*` ｜ **创意工坊 ID**：[`3846826579`](https://steamcommunity.com/sharedfiles/filedetails/?id=3846826579)
 
 「区域自选」是一个用来精简非游玩区域开销的 CK3 mod。你在开局规则里勾选想玩的区域，没勾选的大区会在开局时合并交给少数几个**惰性背景领主**统一持有，大幅减少地图其他部分的封臣、廷臣、池子角色和 AI 计算量；已经勾选的区域则完全保持原版体验。
 
@@ -30,7 +30,7 @@
    ```
 3. 将仓库根目录的 `region_select.mod` 也复制到该 `mod` 目录，用记事本打开它，把最后一行的 `path` 修改为你本机的实际路径（使用正斜杠 `/`）：
    ```text
-   version="1.7.0"
+   version="1.7.1"
    tags={
        "Gameplay"
        "Alternative History"
@@ -39,7 +39,7 @@
    supported_version="1.21.*"
    path="C:/Users/你的用户名/Documents/Paradox Interactive/Crusader Kings III/mod/region_select"
    ```
-4. 重启 Paradox 启动器，在播放集中启用「区域自选」（确认版本号为 `1.7.0`）。
+4. 重启 Paradox 启动器，在播放集中启用「区域自选」（确认版本号为 `1.7.1`）。
 
 ## 使用须知
 
